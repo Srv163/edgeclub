@@ -65,7 +65,9 @@ h1{font-weight:600;font-size:clamp(38px,5vw,64px);line-height:1;margin:14px 0 8p
 .band{padding:clamp(40px,6vw,84px) 0}
 h2{font-weight:600;font-size:clamp(32px,4vw,48px);line-height:1;margin:0 0 8px}
 .sub{color:var(--mute);margin:0 0 28px;max-width:62ch}
-.tables{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;max-width:920px}
+.pool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px 56px;align-items:center}
+.to-strict.big{min-height:50px;padding:0 22px;font-size:16px;margin-top:4px}
 .card{--r:0deg;position:relative;background:linear-gradient(180deg,#faf5e9 0%,var(--ivory) 45%,var(--ivory-2) 100%);color:var(--ink);border-radius:16px;padding:26px 24px 20px 46px;transform:rotate(var(--r));box-shadow:0 1px 0 #fff inset,0 0 0 1px rgba(0,0,0,.08),0 22px 44px rgba(0,0,0,.5),0 3px 8px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .card:hover{transform:rotate(0) translateY(-6px);box-shadow:0 1px 0 #fff inset,0 0 0 1px rgba(0,0,0,.08),0 32px 60px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.35)}
 @media(prefers-reduced-motion:reduce){.card,.card:hover{transition:none;transform:none}.open i{animation:none}}
@@ -123,7 +125,7 @@ td.neg{color:var(--red-t)}
 .rule p{margin:0;color:var(--mute)}
 footer{padding:36px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 48px}
-@media(max-width:960px){.tables{grid-template-columns:minmax(0,1fr)}.card{--r:0deg!important;max-width:560px}.kassa{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.tables,.pool{grid-template-columns:minmax(0,1fr)}.card{--r:0deg!important;max-width:560px}.kassa{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.links{display:none}.to-strict{margin-left:auto}.hero .wrap{grid-template-columns:minmax(0,1fr)}.wheel{height:330px;order:-1}.rules,footer .wrap{grid-template-columns:minmax(0,1fr)}
  .stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--gold);text-align:left}.stack td:first-child{display:block;text-align:left}.stack td:first-child::before{content:none}.ledger li{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.ledger li span:nth-child(2){grid-column:1/-1;grid-row:2}}
 </style>
@@ -131,7 +133,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1bf"/><stop offset=".5" stop-color="#e3c26e"/><stop offset="1" stop-color="#7a5a1e"/></linearGradient></defs><circle cx="12" cy="12" r="10.5" fill="none" stroke="url(#bg)" stroke-width="2"/><path d="M12 12 L12 1.5 A10.5 10.5 0 0 1 13.78 1.65 Z" fill="#c41f2d"/><circle cx="12" cy="12" r="3" fill="url(#bg)"/></svg><span class="brass">Edge Club</span><small>зал</small></a>
-  <div class="links"><a href="#tables">Столы</a><a href="#kassa">Касса</a><a href="#warmup">Разминка</a><a href="#rules">Правила дома</a></div>
+  <div class="links"><a href="#tables">Столы</a><a href="#pool">Пул</a><a href="#kassa">Касса</a><a href="#warmup">Разминка</a><a href="#rules">Правила дома</a></div>
   <a class="to-strict" href="../">Строгая версия</a>
 </div></nav>
 
@@ -139,7 +141,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 <section class="felt hero"><div class="wrap">
   <div>
     <span class="open"><i></i>зал открыт · <span id="stamp"></span></span>
-    <h1>Три стола в игре</h1>
+    <h1>Два стола в игре</h1>
     <div class="bignum brass num" id="big"></div>
     <p class="lede">с 1 декабря, по цене условного пая: 1 декабря пай стоил 100. Новые деньги входят по текущей цене и её не двигают.</p>
     <div class="facts" id="facts"></div>
@@ -151,8 +153,18 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 
 <section class="felt band" id="tables"><div class="wrap">
   <h2 class="brass">Столы</h2>
-  <p class="sub">Три боевые стратегии на настоящих деньгах. У каждой свой счёт, стоп стоит на бирже вместе со входом, размер ставки считается только от стопа.</p>
+  <p class="sub">Две боевые стратегии на Lighter, на настоящих деньгах. У каждой свой счёт, стоп стоит на бирже вместе со входом, размер ставки считается только от стопа.</p>
   <div class="tables" id="cards"></div>
+</div></section>
+<div class="rail" aria-hidden="true"></div>
+
+<section class="felt band" id="pool"><div class="wrap pool">
+  <div>
+    <h2 class="brass">Отдельный стол</h2>
+    <p class="sub">«Импульс» в открытом пуле биржи Bullet. Вкладчик садится за этот стол сам, напрямую на бирже, — деньги не проходят через нас. В цену пая этот стол не входит.</p>
+    <a class="to-strict big" id="poolLink" href="#" target="_blank" rel="noopener">Открыть пул на Bullet ↗</a>
+  </div>
+  <div id="poolCard"></div>
 </div></section>
 <div class="rail" aria-hidden="true"></div>
 
@@ -205,10 +217,10 @@ const plural=(k,a,b,c)=>k%10===1&&k%100!==11?a:(k%10>=2&&k%10<=4&&(k%100<10||k%1
 const META={
  autobot:{n:'Автобот',suit:'♠',red:false,rank:'A',a:'Следует за трендом: ждёт разворота на 15 минутах, подтверждённого часом, и держит позицию, пока тренд не сломается.',m:'ETH · BNB · XRP · Lighter',since:'1 дек',goal:null,prior:'До 1 дек играл на прежнем счёте: 218 сделок, +46,9R.',terms:[['Ставка','3 % счёта'],['Позиций','до 3 сразу'],['Дневной стоп','−15 %']],rot:'-1.4deg'},
  impulse:{n:'Импульс',suit:'♥',red:true,rank:'K',a:'Входит по резкому ходу цены, выходит по цели или стопу на половине хода. Позиция живёт не дольше 6 часов.',m:'ETH · Lighter',since:'1 дек',goal:60,terms:[['Ставка','3 % счёта'],['Позиций','одна, до 6 ч'],['Тормоз','стоп при −10R']],rot:'.8deg'},
- pool:{n:'Импульс · пул',suit:'♦',red:true,rank:'Q',a:'Та же стратегия в открытом пуле биржи Bullet: вкладчик садится за стол напрямую на бирже.',m:'ETH · Bullet',since:'9 дек',goal:60,terms:[['Ставка','3 % пула'],['Доля дома','15 %'],['Вывод','без комиссии']],rot:'-.6deg'}
+ pool:{n:'Impulse ETH',suit:'♦',red:true,rank:'Q',a:'Та же стратегия в открытом пуле биржи Bullet.',m:'ETH · Bullet',since:'9 дек',goal:60,terms:[['Ставка','3 % пула'],['Управляющему','15 % прибыли'],['Вывод','без комиссии, через очередь']],rot:'.6deg'}
 };
 function boot(X,PP){
- const T=X.trades,last=X.idx,S=['autobot','impulse','pool'].map(k=>({k,...META[k],...X.strat[k]}));
+ const T=X.trades,last=X.idx,S=['autobot','impulse'].map(k=>({k,...META[k],...X.strat[k]}));
  document.getElementById('stamp').textContent=X.stamp+' МСК';
  const big=document.getElementById('big');big.textContent=pct(last-100);if(last<100)big.classList.add('neg');
  const wins=T.filter(t=>t[8]>0).length;
@@ -221,22 +233,24 @@ function boot(X,PP){
  new ResizeObserver(drawSpark).observe(sp);
  /* столы — карты */
  const bar=(v,m,tt)=>`<span title="${tt}"><i class="${v<0?'n':''}" style="${v<0?'top':'bottom'}:50%;height:${Math.max(2,Math.abs(v)/m*50)}%"></i></span>`;
- document.getElementById('cards').innerHTML=S.map(z=>{
-  const tr=T.filter(t=>t[1]===z.n).reverse(),mx=Math.max(...tr.map(t=>Math.abs(t[8])),1);
+ const card=z=>{
+  const tr=(z.tr||T.filter(t=>t[1]===z.n)).slice().reverse(),mx=Math.max(...tr.map(t=>Math.abs(t[8])),1);
   const idx=`<span class="${z.red?'red':''}">${z.rank}<i>${z.suit}</i></span>`;
   const prog=z.goal?`<div class="meter" aria-label="${z.k} из ${z.goal} сделок"><b style="width:${Math.min(100,z.k/z.goal*100)}%"></b></div><p class="small">разбор после ${z.goal} сделок, сейчас ${z.k}</p>`:`<p class="small" style="margin-top:12px">${z.prior}</p>`;
   return `<article class="card" style="--r:${z.rot}"><div class="idx">${idx}</div><div class="idx b">${idx}</div>
    <h3>${z.n}</h3><p class="meta">${z.m} · с ${z.since}</p>
    <div class="res${z.ret<0?' neg':''}">${pct(z.ret)}</div>
-   <div class="row"><span>сумма <b>${rr(z.R)}</b></span><span>доля банка <b>${f(z.share,0)} %</b></span></div>
+   <div class="row"><span>сумма <b>${rr(z.R)}</b></span>${z.share!=null?`<span>доля банка <b>${f(z.share,0)} %</b></span>`:`<span>сделок <b>${z.k}</b></span>`}</div>
    <div class="pins">${tr.map(t=>bar(t[8],mx,`${t[0]}: ${pct(t[8])}`)).join('')}</div>
    <p class="small">${z.k} ${plural(z.k,'сделка','сделки','сделок')}, в плюс ${z.w} · худшая просадка ${z.dd?rr(z.dd):'0R'}</p>
-   ${prog}<dl class="terms">${z.terms.map(t=>`<dt>${t[0]}</dt><dd>${t[1]}</dd>`).join('')}</dl></article>`}).join('');
+   ${prog}<dl class="terms">${z.terms.map(t=>`<dt>${t[0]}</dt><dd>${t[1]}</dd>`).join('')}</dl></article>`};
+document.getElementById('cards').innerHTML=S.map(card).join('');
+if(X.pool){const PO={...META.pool,...X.pool,tr:X.pool.trades};document.getElementById('poolCard').innerHTML=card(PO);document.getElementById('poolLink').href=X.pool.url}else document.getElementById('pool').hidden=true;
  /* касса */
  document.getElementById('unit').textContent=f(last,1);
  document.getElementById('unitSub').textContent=`1 декабря — 100 · ${pct(last-100)}`;
  const chip=(n,face,edge)=>{const h=(n-1)*7+28;let g='';for(let i=0;i<n;i++){const y=h-15-i*7;g+=`<g transform="translate(0 ${y})"><ellipse cx="34" cy="6" rx="30" ry="9" fill="${edge}"/><rect x="4" y="0" width="60" height="6" fill="${edge}"/><ellipse cx="34" cy="0" rx="30" ry="9" fill="${face}"/><ellipse cx="34" cy="0" rx="20" ry="6" fill="none" stroke="rgba(255,255,255,.5)" stroke-dasharray="4 4"/></g>`}return `<svg width="68" height="${h}" viewBox="0 0 68 ${h}" aria-hidden="true">${g}</svg>`};
- const CH=[['#1b1b1b','#3a3a3a'],['#b51d2a','#7d121c'],['#efe6cf','#b9ad8f']];
+ const CH=[['#1b1b1b','#3a3a3a'],['#b51d2a','#7d121c']];
  document.getElementById('chips').innerHTML=S.map((z,i)=>{const n=Math.max(1,Math.round(z.share/4));return `<figure>${chip(n,CH[i][0],CH[i][1])}<figcaption><b>${f(z.share,0)} %</b>${z.n}</figcaption></figure>`}).join('');
  document.getElementById('ledger').innerHTML=X.flows.map(x=>`<li><span class="d">${x[0]}</span><span>${x[1]}${x[3]?` Касса выросла на ${f(x[3],1)} %.`:''}</span><span class="p brass">по ${f(x[2],1)}</span></li>`).join('');
  /* разминка */
