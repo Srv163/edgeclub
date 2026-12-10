@@ -92,7 +92,6 @@ dd{margin:0}
 .stacklab{display:flex;font-size:14px;color:var(--mute);margin-bottom:14px}
 .stacklab span{padding-right:10px;white-space:nowrap}
 .stacklab span:last-child{text-align:right;padding-right:0}
-#tbars span{max-width:28px}
 .flows{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .flows li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:14px;padding:12px 0;border-bottom:1px solid var(--hair)}
 .scroll{overflow-x:auto}
@@ -117,7 +116,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12 L12 1.5 A10.5 10.5 0 0 1 13.78 1.65 Z" fill="var(--red)"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Edge Club</a>
-  <div class="links"><a href="#live">Стратегии</a><a href="#capital">Капитал</a><a href="#paper">Обкатка</a><a href="#trades">Сделки</a><a href="#method">Как считаем</a></div>
+  <div class="links"><a href="#live">Стратегии</a><a href="#capital">Капитал</a><a href="#paper">Обкатка</a><a href="#method">Как считаем</a></div>
 </div></nav>
 
 <main id="top">
@@ -160,15 +159,8 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
   <p class="small">Данные обкатки — на 9 декабря. Четыре пробоя сессии — варианты одного правила, а не четыре независимых подтверждения.</p>
 </div></section>
 
-<section class="band" id="trades"><div class="wrap">
-  <h2>Книга сделок</h2>
-  <p class="lede" id="tlede"></p>
-  <div class="bars" id="tbars" aria-hidden="true" style="height:90px"></div>
-  <p class="small" style="margin-bottom:22px">Каждая закрытая сделка, старые слева. Высота — результат в процентах от счёта стратегии.</p>
-  <div class="scroll"><table class="stack" id="ttab"><thead><tr><th>Закрыта, МСК</th><th>Стратегия</th><th>Монета</th><th>Держали</th><th class="r">Вход → выход</th><th>Чем закрыта</th><th class="r">К счёту</th></tr></thead><tbody></tbody></table></div>
-</div></section>
 
-<section class="band alt" id="method"><div class="wrap">
+<section class="band" id="method"><div class="wrap">
   <h2>Как считаем</h2>
   <p class="lede">Правила, которые не меняются от удачной или неудачной недели.</p>
   <div class="grid2">
@@ -314,10 +306,6 @@ document.getElementById('capLab').innerHTML=parts.map(p=>`<span style="width:${p
 document.getElementById('flows').innerHTML=X.flows.map(x=>`<li><span class="mute nw">${x[0]}</span><span>${x[1]}${x[3]?` Капитал вырос на ${f(x[3],1)} %.`:''}</span><span class="nw tn mute">по ${f(x[2],1)}</span></li>`).join('');
 document.getElementById('units').innerHTML=[['Взнос','по цене пая в момент перевода; доли остальных не пересчитываются'],['Вывод','паи сдаются по текущей цене'],['Пул Bullet','вкладчик заходит напрямую на бирже, без посредника']].map(t=>`<dt>${t[0]}</dt><dd>${t[1]}</dd>`).join('');
 document.querySelector('#ptab tbody').innerHTML=P.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]?`<div class="meter"><b style="width:${Math.min(100,p[2]/p[3]*100)}%"></b></div>`:''}<span class="tn nw">${p[2]} из ${p[3]}</span></td><td class="r"${cls(p[4])}>${rr(p[4])}</td><td class="r"${cls(p[5])}>${rr(p[5])}</td><td class="r"${cls(p[6])}>${p[6]==null?'—':rr(p[6])}</td><td class="r">${p[7]}</td></tr>`).join('');
-document.getElementById('tlede').textContent=`${T.length} ${plural(T.length,'сделка','сделки','сделок')} с 1 декабря, ${wins} в плюс. Результат — в процентах от счёта стратегии перед сделкой. У автобота мало прибыльных сделок, но они крупнее убыточных: так устроено следование за трендом.`;
-const tmx=Math.max(...T.map(t=>Math.abs(t[8])));
-document.getElementById('tbars').innerHTML=T.slice().reverse().map(t=>bar(t[8],tmx,`${t[0]} · ${t[1]} · ${pct(t[8])}`)).join('');
-document.querySelector('#ttab tbody').innerHTML=T.map(t=>`<tr><td class="nw">${t[0]}</td><td>${t[1]}</td><td>${t[2]} ${t[3]}</td><td class="nw">${t[4]}</td><td class="r">${px(t[5])} → ${px(t[6])}</td><td>${t[7]}</td><td class="r"${cls(t[8])}><b>${pct(t[8])}</b></td></tr>`).join('');
 }
 const load=()=>fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
 let seen=null;
