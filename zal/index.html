@@ -43,6 +43,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bott
 .links a:hover{color:var(--gold)}
 .to-strict{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1px solid var(--gold-2);border-radius:999px;color:var(--gold);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
 .to-strict:hover{background:rgba(227,194,110,.1)}
+.to-strict+.to-strict{margin-left:0}
 a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .hero{padding:clamp(28px,5vw,64px) 0 clamp(18px,3vw,36px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 40px;align-items:center}
@@ -126,6 +127,7 @@ td.neg{color:var(--red-t)}
 footer{padding:36px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 48px}
 @media(max-width:960px){.tables,.pool{grid-template-columns:minmax(0,1fr)}.card{--r:0deg!important;max-width:560px}.kassa{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.to-strict.alt{display:none}}
 @media(max-width:760px){.links{display:none}.to-strict{margin-left:auto}.hero .wrap{grid-template-columns:minmax(0,1fr)}.wheel{height:330px;order:-1}.rules,footer .wrap{grid-template-columns:minmax(0,1fr)}
  .stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--gold);text-align:left}.stack td:first-child{display:block;text-align:left}.stack td:first-child::before{content:none}.ledger li{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.ledger li span:nth-child(2){grid-column:1/-1;grid-row:2}}
 </style>
@@ -134,7 +136,8 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1bf"/><stop offset=".5" stop-color="#e3c26e"/><stop offset="1" stop-color="#7a5a1e"/></linearGradient></defs><circle cx="12" cy="12" r="10.5" fill="none" stroke="url(#bg)" stroke-width="2"/><path d="M12 12 L12 1.5 A10.5 10.5 0 0 1 13.78 1.65 Z" fill="#c41f2d"/><circle cx="12" cy="12" r="3" fill="url(#bg)"/></svg><span class="brass">Edge Club</span><small>зал</small></a>
   <div class="links"><a href="#tables">Столы</a><a href="#pool">Пул</a><a href="#kassa">Касса</a><a href="#warmup">Разминка</a><a href="#rules">Правила дома</a></div>
-  <a class="to-strict" href="../">Строгая версия</a>
+  <a class="to-strict" href="../kabinet/">Вход</a>
+  <a class="to-strict alt" href="../">Строгая версия</a>
 </div></nav>
 
 <main id="top">
@@ -178,6 +181,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
   <div>
     <ul class="ledger" id="ledger"></ul>
     <dl class="house"><dt>Комиссия дома</dt><dd style="color:var(--chalk)">15 % от прибыли сверх высшей точки — при выводе денег или 31 декабря; за отыгрыш просадки дом второй раз не берёт</dd><dt>Взнос</dt><dd>по цене пая в момент перевода; доли остальных не пересчитываются</dd><dt>Вывод</dt><dd>паи сдаются по текущей цене</dd><dt>Деньги</dt><dd>лежат на счетах бирж, а не у управляющего; бот может торговать, но не может выводить</dd></dl>
+    <p style="margin:26px 0 0"><a class="to-strict big" href="../kabinet/">Касса участника — ваша часть в долларах →</a></p>
   </div>
 </div></section>
 
