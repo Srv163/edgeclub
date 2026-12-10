@@ -244,7 +244,7 @@ footer p{margin:0 0 10px}
 
 <script>
 'use strict';
-const CAB_V=1,KEY='ec_cab',M='−',NB=' ',$=id=>document.getElementById(id);
+const CAB_V=2,KEY='ec_cab',M='−',NB=' ',$=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=(x,d=2)=>Math.abs(x).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
 const usd=(x,d=2)=>x==null?'—':(x<-.5*10**-d?M:'')+'$'+num(x,d);
@@ -380,7 +380,8 @@ function show(C,first){
  $('notes').innerHTML=(Hd.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('');
  const dsub=Hd.today!=null?(Hd.today_pct!=null?pct(Hd.today_pct):''):(!Hd.unexp&&(Hd.ok||!me)?'появится завтра':'уточняется');
  const T=[['За сегодня',Hd.today!=null?sgn(Hd.today):'—',dsub,cls(Hd.today)]];
- if(me)T.push(['Ваша доля',Hd.ok?num(me.share)+NB+'%':'—',Hd.ok?`${units(me.units)} по ${usd(me.price,4)}`:'уточняется']);
+ if(me&&me.share!=null)T.push(['Ваша доля',Hd.ok?num(me.share)+NB+'%':'—',Hd.ok?`${units(me.units)} по ${usd(me.price,4)}`:'уточняется']);
+ else if(me)T.push(['Ваши паи',Hd.ok?units(me.units):'—',Hd.ok?`по ${usd(me.price,4)} за пай`:'уточняется']);
  else T.push(['Закрыто сделок',String(P.n),P.n?`в плюс ${P.wins}`:'пока ни одной']);
  T.push(['Наибольшая просадка',Hd.dd?num(Hd.dd[0],1)+NB+'%':'—',Hd.dd?`от пика, ${usd(Hd.dd[1])}`:'',Hd.dd&&Hd.dd[0]>0?'dn':'']);
  T.push(['Внесено',(me?me.rows.length:1)?usd(Hd.contrib):'—',since]);
@@ -393,7 +394,7 @@ function show(C,first){
  if(me)$('mine').innerHTML=me.rows.slice().reverse().map(r=>{const fee=r[4],w=fee?(r[3]<0?'Комиссия управляющего':'Комиссия получена'):r[1]>=0?'Взнос':'Вывод';
   return `<li><span class="d">${dt(r[0])}</span><span>${w} ${usd(Math.abs(r[1]))} по цене пая ${usd(r[2],4)}</span><span class="p ${r[3]<0?'dn':'brass'}">${r[3]<0?M:'+'}${units(Math.abs(r[3]))}</span></li>`}).join('')||'<li><span class="empty">Взносов пока нет.</span></li>';
  /* столы */
- $('tablesSub').innerHTML=me?`Весь общий счёт двух столов${Hd.ok?`: ваша часть в нём <b style="color:var(--chalk)">${num(me.share)}${NB}%</b>`:''}. Суммы на картах и в сделках — всего счёта, а не ваши.`:'Две боевые стратегии на Lighter, у каждой свой счёт. Суммы — в долларах счёта.';
+ $('tablesSub').innerHTML=me?`Весь общий счёт двух столов${Hd.ok&&me.share!=null?`: ваша часть в нём <b style="color:var(--chalk)">${num(me.share)}${NB}%</b>`:''}. Суммы на картах и в сделках — всего счёта, а не ваши.`:'Две боевые стратегии на Lighter, у каждой свой счёт. Суммы — в долларах счёта.';
  $('cards').innerHTML=P.cards.map((c,i)=>{const [s,rk,red,rot]=SUIT[i%4],ix=`<span class="${red?'red':''}">${rk}<i>${s}</i></span>`;
   const kv=[['Внесено',usd(c.contrib),''],['Закрытые сделки',c.closed!=null?sgn(c.closed):'—',cls(c.closed)],['Открытые сделки',c.open!=null?sgn(c.open):'—',cls(c.open)],['Фандинг и округления',sgn(c.other),cls(c.other)],['Сделок',c.n?`${c.n}, в плюс ${c.w}`:'0','']];
   return `<article class="card" style="--r:${rot}"><div class="idx">${ix}</div><div class="idx b">${ix}</div><h3>${esc(c.name)}</h3>${c.about?`<p class="meta">${esc(c.about)}</p>`:''}
