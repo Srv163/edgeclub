@@ -225,7 +225,7 @@ footer p{margin:0 0 10px}
 
 <section class="band dark" id="trades"><div class="wrap">
   <h2 class="brass">Сделки</h2>
-  <p class="sub">Суммы — всего счёта стола. Открытые пересчитываются по цене биржи, закрытые — по журналу стратегии.</p>
+  <p class="sub" id="tradesSub"></p>
   <h3 class="serif" style="font-weight:600;font-size:26px;margin:0 0 10px">Открыты сейчас</h3>
   <div id="openBox"></div>
   <h3 class="serif" style="font-weight:600;font-size:26px;margin:36px 0 4px">Закрытые</h3>
@@ -244,7 +244,7 @@ footer p{margin:0 0 10px}
 
 <script>
 'use strict';
-const CAB_V=2,KEY='ec_cab',M='−',NB=' ',$=id=>document.getElementById(id);
+const CAB_V=3,KEY='ec_cab',M='−',NB=' ',$=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=(x,d=2)=>Math.abs(x).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
 const usd=(x,d=2)=>x==null?'—':(x<-.5*10**-d?M:'')+'$'+num(x,d);
@@ -373,7 +373,7 @@ function show(C,first){
  const g=Hd.gnow!=null?(Hd.gnow-1)*100:null;
  $('facts').innerHTML=[[sgn(Hd.res),'результат',cls(Hd.res)],[pct(g),'пай '+since,cls(g)],[Hd.today!=null?sgn(Hd.today):'—','сегодня',cls(Hd.today)]].map(x=>`<div class="${x[2]}"><b>${x[0]}</b> <span>${x[1]}</span></div>`).join('');
  const pins=P.trades.map(t=>t[9]).filter(v=>v!=null);W1.set(pins);
- $('wheelCap').textContent=pins.length?`${P.n} ${plural(P.n,'закрытая сделка','закрытые сделки','закрытых сделок')} столов, в плюс ${P.wins}: латунь — плюс, красная — минус.`:'Закрытых сделок пока нет.';
+ $('wheelCap').textContent=pins.length?`${P.n} ${plural(P.n,'закрытая сделка','закрытые сделки','закрытых сделок')} ${P.part?'с вашими деньгами':'столов'}, в плюс ${P.wins}: латунь — плюс, красная — минус.`:(P.part?'Закрытых сделок с вашими деньгами пока нет.':'Закрытых сделок пока нет.');
  /* плашки */
  $('kassaH').textContent=me?'Ваша касса':'Касса';
  $('kassaSub').textContent=me?'Деньги — ваши, проценты — рост пая. Цифры те же, что на табло счёта.':'Весь общий счёт двух столов.';
@@ -394,14 +394,15 @@ function show(C,first){
  if(me)$('mine').innerHTML=me.rows.slice().reverse().map(r=>{const fee=r[4],w=fee?(r[3]<0?'Комиссия управляющего':'Комиссия получена'):r[1]>=0?'Взнос':'Вывод';
   return `<li><span class="d">${dt(r[0])}</span><span>${w} ${usd(Math.abs(r[1]))} по цене пая ${usd(r[2],4)}</span><span class="p ${r[3]<0?'dn':'brass'}">${r[3]<0?M:'+'}${units(Math.abs(r[3]))}</span></li>`}).join('')||'<li><span class="empty">Взносов пока нет.</span></li>';
  /* столы */
- $('tablesSub').innerHTML=me?`Весь общий счёт двух столов${Hd.ok&&me.share!=null?`: ваша часть в нём <b style="color:var(--chalk)">${num(me.share)}${NB}%</b>`:''}. Суммы на картах и в сделках — всего счёта, а не ваши.`:'Две боевые стратегии на Lighter, у каждой свой счёт. Суммы — в долларах счёта.';
+ $('tablesSub').innerHTML=P.part?'Ваша часть каждого стола: сколько ваших денег на нём сейчас и что они заработали. Сумма по столам — ваша касса выше.':me?`Весь общий счёт двух столов${Hd.ok&&me.share!=null?`: ваша часть в нём <b style="color:var(--chalk)">${num(me.share)}${NB}%</b>`:''}. Суммы на картах и в сделках — всего счёта, а не ваши.`:'Две боевые стратегии на Lighter, у каждой свой счёт. Суммы — в долларах счёта.';
  $('cards').innerHTML=P.cards.map((c,i)=>{const [s,rk,red,rot]=SUIT[i%4],ix=`<span class="${red?'red':''}">${rk}<i>${s}</i></span>`;
-  const kv=[['Внесено',usd(c.contrib),''],['Закрытые сделки',c.closed!=null?sgn(c.closed):'—',cls(c.closed)],['Открытые сделки',c.open!=null?sgn(c.open):'—',cls(c.open)],['Фандинг и округления',sgn(c.other),cls(c.other)],['Сделок',c.n?`${c.n}, в плюс ${c.w}`:'0','']];
+  const kv=[[P.part?'Вложено':'Внесено',usd(c.contrib),''],['Закрытые сделки',c.closed!=null?sgn(c.closed):'—',cls(c.closed)],['Открытые сделки',c.open!=null?sgn(c.open):'—',cls(c.open)],['Фандинг и округления',sgn(c.other),cls(c.other)],[P.part?'Ваших сделок':'Сделок',c.n?`${c.n}, в плюс ${c.w}`:'0','']];
   return `<article class="card" style="--r:${rot}"><div class="idx">${ix}</div><div class="idx b">${ix}</div><h3>${esc(c.name)}</h3>${c.about?`<p class="meta">${esc(c.about)}</p>`:''}
    <p class="st ${esc(c.st[0])}"><i></i>${esc(c.st[1])}</p><div class="res">${usd(c.bal)}</div><p class="dl ${cls(c.res)}">${sgn(c.res)} (${pct(c.rp)})</p>
    <dl class="kv">${kv.map(k=>`<dt>${k[0]}</dt><dd class="${k[2]}">${k[1]}</dd>`).join('')}</dl>
    ${c.terms&&c.terms.length?`<h4>Условия</h4><dl class="kv tm">${c.terms.map(k=>`<dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd>`).join('')}</dl>`:''}</article>`}).join('');
  /* сделки */
+ $('tradesSub').textContent=P.part?'Суммы — ваша часть: размер и результат сделки × ваша доля в счёте на момент закрытия; сделки до вашего первого взноса не показаны. Открытые пересчитываются по цене биржи.':'Суммы — всего счёта стола. Открытые пересчитываются по цене биржи, закрытые — по журналу стратегии.';
  $('openBox').innerHTML=P.open.length?`<div class="scroll"><table class="stack"><thead><tr><th>Монета</th><th>Стол</th><th class="r">Размер</th><th class="r">Вход</th><th class="r">Сейчас</th><th class="r">Результат</th></tr></thead><tbody>${P.open.map(p=>`<tr><td>${coin(p[0],p[1])}</td><td data-l="Стол">${esc(p[2])}</td><td class="r" data-l="Размер">${usd(p[3],0)}</td><td class="r" data-l="Вход">${price(p[4])}</td><td class="r" data-l="Сейчас">${price(p[5])}</td><td class="r" data-l="Результат"><span class="pnl ${cls(p[6])}">${sgn(p[6])}</span></td></tr>`).join('')}</tbody></table></div>`:`<p class="empty">${P.open_ok?'Сейчас открытых сделок нет.':'Открытые сделки временно не видны.'}</p>`;
  $('strip').innerHTML=P.trades.slice(0,30).map(t=>{const v=t[9],c=v==null||Math.abs(v)<.005?'z':v>0?'':'dn';return `<li class="${c}" title="${esc(t[0])}, ${dt(t[4])}">${v==null?'?':sgn(v,Math.abs(v)>=100?0:1).replace('$','')}</li>`}).join('');
  drawClosed();
