@@ -179,7 +179,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
     <div class="rule"><h3>Стоп на бирже с первой секунды</h3><p>Заявка на стоп уходит вместе со входом. Ликвидация всегда дальше стопа, у автобота — дальше всех стопов вместе.</p></div>
     <div class="rule"><h3>Решение — по числу сделок</h3><p>Каждой стратегии заранее назначены число сделок до разбора и стоп-линия. Хорошая неделя не повод добавить денег, плохая — не повод выключить.</p></div>
     <div class="rule"><h3>История с измеренными издержками</h3><p>Перед форвардом правило проходит стенд: комиссии и проскальзывание взяты из замеров стакана, два независимых движка сводятся сделка в сделку.</p></div>
-    <div class="rule"><h3>Проценты, а не суммы</h3><p>Результат показан ценой условного пая и процентом от счёта стратегии. Размер капитала и взносы на сайт не выводятся.</p></div>
+    <div class="rule"><h3>Комиссия 15 % от прибыли</h3><p>Только с заработанного: при выводе денег или 31 декабря. Цена пая на сайте — до комиссии.</p></div>
     <div class="rule"><h3>Минусы на виду</h3><p>Убыточные сделки, просадки и проваленные проверки показаны так же крупно, как прибыль. Ничего не удаляется задним числом.</p></div>
   </div>
 </div></section>
@@ -303,12 +303,12 @@ if(PO){const tr=PO.trades.slice().reverse(),mx=Math.max(...tr.map(t=>Math.abs(t[
  <div><div class="meter" aria-label="${PO.k} из 60 сделок"><b style="width:${Math.min(100,PO.k/60*100)}%"></b></div><p class="small">разбор после 60 сделок, сейчас ${PO.k}</p><dl><dt>Риск</dt><dd>3 % пула на сделку</dd><dt>Управляющему</dt><dd>15 % прибыли</dd><dt>Вывод</dt><dd>без комиссии, через очередь биржи</dd></dl><div class="cta"><a class="btn" href="${PO.url}" target="_blank" rel="noopener">Открыть пул на Bullet ↗</a></div></div></article>`;
 }else document.getElementById('pool').hidden=true;
 document.getElementById('capTotal').textContent=f(last,1);
-document.getElementById('capSub').textContent=`цена пая сейчас · 1 декабря было 100 · ${pct(last-100)}`;
+document.getElementById('capSub').textContent=`цена пая сейчас, до комиссии · 1 декабря было 100 · ${pct(last-100)}`;
 const parts=[[S[0].n,S[0].share,'var(--ink)','var(--bg)'],[S[1].n,S[1].share,'var(--mute)','var(--bg)']];
 document.getElementById('capBar').innerHTML=parts.map(p=>`<div style="width:${p[1]}%;background:${p[2]};color:${p[3]}">${f(p[1],0)} %</div>`).join('');
 document.getElementById('capLab').innerHTML=parts.map(p=>`<span style="width:${p[1]}%">${p[0]}</span>`).join('');
 document.getElementById('flows').innerHTML=X.flows.map(x=>`<li><span class="mute nw">${x[0]}</span><span>${x[1]}${x[3]?` Капитал вырос на ${f(x[3],1)} %.`:''}</span><span class="nw tn mute">по ${f(x[2],1)}</span></li>`).join('');
-document.getElementById('units').innerHTML=[['Взнос','по цене пая в момент перевода; доли остальных не пересчитываются'],['Вывод','паи сдаются по текущей цене']].map(t=>`<dt>${t[0]}</dt><dd>${t[1]}</dd>`).join('');
+document.getElementById('units').innerHTML=[['<b>Комиссия</b>','<b>15 % от прибыли.</b> Удерживается паями при выводе денег или 31 декабря. Пока прибыли нет, комиссии нет.'],['Взнос','по цене пая в момент перевода; доли остальных не пересчитываются'],['Вывод','паи сдаются по текущей цене']].map(t=>`<dt>${t[0]}</dt><dd>${t[1]}</dd>`).join('');
 const neg=v=>typeof v==='string'&&v.startsWith(M);
 const sub=x=>(x||'').split(' · ').filter(t=>!/профиль|^с \d/.test(t)).join(' · ');
 const nm=x=>(x||'').replace('WIDESTOP','Широкий стоп');
