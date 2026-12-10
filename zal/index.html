@@ -306,9 +306,11 @@ function wheel(T){
  if(!still){fig.addEventListener('pointermove',e=>{const r=fig.getBoundingClientRect();elT=.66+((e.clientY-r.top)/r.height-.5)*.24;yawT=((e.clientX-r.left)/r.width-.5)*.5});fig.addEventListener('pointerleave',()=>{elT=.66;yawT=0});go()}
 }
 const get=f=>fetch(f+'?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+const PAGE_V=2;   /* версия схемы data.json, под которую написана страница */
+const fresh=X=>{if((X.v||1)>PAGE_V&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+'?r='+Date.now()+location.hash);return false}return true};
 let seen=null;
-Promise.all([get('../data.json'),get('../paper.json').catch(()=>null)]).then(([X,PP])=>{seen=X.stamp+'|'+(PP?PP.made:'');boot(X,PP)}).catch(()=>{document.querySelector('h1').textContent='Зал временно закрыт: нет данных';});
-setInterval(()=>Promise.all([get('../data.json'),get('../paper.json').catch(()=>null)]).then(([X,PP])=>{if(seen&&X.stamp+'|'+(PP?PP.made:'')!==seen)location.reload()}).catch(()=>{}),5*60*1000);
+Promise.all([get('../data.json'),get('../paper.json').catch(()=>null)]).then(([X,PP])=>{if(!fresh(X))return;seen=X.stamp+'|'+(PP?PP.made:'');boot(X,PP)}).catch(()=>{document.querySelector('h1').textContent='Зал временно закрыт: нет данных';});
+setInterval(()=>Promise.all([get('../data.json'),get('../paper.json').catch(()=>null)]).then(([X,PP])=>{if(!fresh(X))return;if(seen&&X.stamp+'|'+(PP?PP.made:'')!==seen)location.reload()}).catch(()=>{}),5*60*1000);
 </script>
 </body>
 </html>
