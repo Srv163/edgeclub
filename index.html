@@ -211,7 +211,7 @@ const last=X.idx,wins=T.filter(t=>t[8]>0).length,sumR=S.reduce((a,z)=>a+z.R,0);
 document.getElementById('sample').textContent='Цифры боевых стратегий обновляются сами каждые 10 минут.';
 document.getElementById('stamp').textContent=X.stamp+' МСК';
 document.getElementById('title').textContent=`Две стратегии на Lighter: ${pct(last-100)} с 1 декабря`;
-const K=[['С 1 декабря',pct(last-100),`пай 100 → ${f(last,1)}`],['За сегодня',pct(X.today,2),'по московскому дню'],['Наибольшая просадка',pct(X.dd),'от пика, по точкам раз в 5 минут'],['Сделок',String(T.length),`в плюс ${wins} · вместе ${rr(sumR)}`]];
+const K=[['С 1 декабря',pct(last-100),`пай 100 → ${f(last,1)}`],['За сегодня',pct(X.today,2),'по московскому дню'+(X.today_closed?'<br>'+(X.today_closed[0]?'сделки, закрытые сегодня: '+pct(X.today_closed[1],2):'закрытых сегодня сделок нет'):'')],['Наибольшая просадка',pct(X.dd),'от пика, по точкам раз в 5 минут'],['Сделок',String(T.length),`в плюс ${wins} · вместе ${rr(sumR)}`]];
 document.getElementById('kpis').innerHTML=K.map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="num${k[1].startsWith(M)?' neg':''}">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
 
 /* ---- график пая: часовые точки, дни по МСК */

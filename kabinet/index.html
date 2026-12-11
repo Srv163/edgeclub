@@ -379,7 +379,7 @@ function show(C,first){
  $('kassaSub').textContent=me?'Деньги — ваши, проценты — рост пая. Цифры те же, что на табло счёта.':'Весь общий счёт двух столов.';
  $('notes').innerHTML=(Hd.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('');
  const dsub=Hd.today!=null?(Hd.today_pct!=null?pct(Hd.today_pct):''):(!Hd.unexp&&(Hd.ok||!me)?'появится завтра':'уточняется');
- const T=[['За сегодня',Hd.today!=null?sgn(Hd.today):'—',dsub,cls(Hd.today)]];
+ const tc=Hd.today_closed,T=[['За сегодня',Hd.today!=null?sgn(Hd.today):'—',dsub+(tc?'<br>'+(tc[1]?`закрыто сегодня: ${sgn(tc[0])}`:'закрытых сегодня сделок нет'):''),cls(Hd.today)]];
  if(me&&me.share!=null)T.push(['Ваша доля',Hd.ok?num(me.share)+NB+'%':'—',Hd.ok?`${units(me.units)} по ${usd(me.price,4)}`:'уточняется']);
  else if(me)T.push(['Ваши паи',Hd.ok?units(me.units):'—',Hd.ok?`по ${usd(me.price,4)} за пай`:'уточняется']);
  else T.push(['Закрыто сделок',String(P.n),P.n?`в плюс ${P.wins}`:'пока ни одной']);

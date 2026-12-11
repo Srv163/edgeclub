@@ -228,7 +228,7 @@ function boot(X,PP){
  document.getElementById('stamp').textContent=X.stamp+' МСК';
  const big=document.getElementById('big');big.textContent=pct(last-100);if(last<100)big.classList.add('neg');
  const wins=T.filter(t=>t[8]>0).length;
- document.getElementById('facts').innerHTML=[[f(last,1),'пай'],[pct(X.today,2),'сегодня'],[pct(X.dd),'худшая просадка'],[`${T.length}`,`сделок, ${wins} в плюс`]].map(x=>`<div class="${x[0].startsWith(M)?'neg':''}"><b>${x[0]}</b> <span>${x[1]}</span></div>`).join('');
+ document.getElementById('facts').innerHTML=[[f(last,1),'пай'],[pct(X.today,2),'сегодня'],...(X.today_closed?[X.today_closed[0]?[pct(X.today_closed[1],2),'закрыто сегодня']:['0','закрытых сделок сегодня']]:[]),[pct(X.dd),'худшая просадка'],[`${T.length}`,`сделок, ${wins} в плюс`]].map(x=>`<div class="${x[0].startsWith(M)?'neg':''}"><b>${x[0]}</b> <span>${x[1]}</span></div>`).join('');
  /* латунная лента пая */
  const sp=document.getElementById('spark'),H=X.H;
  const drawSpark=()=>{const W=sp.clientWidth,Hh=sp.clientHeight,vs=H.map(h=>h[1]),lo=Math.min(...vs,100)-1,hi=Math.max(...vs)+1,t0=H[0][0],t1=H[H.length-1][0];
