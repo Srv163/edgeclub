@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Edge Club · Зал</title>
-<meta name="description" content="Edge Club, казино-версия: три боевые стратегии как три стола, результат в процентах от условного пая.">
+<meta name="description" content="Edge Club, казино-версия: торговые роботы на криптобирже как столы в зале. Результат, сделки и правила.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -135,7 +135,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1bf"/><stop offset=".5" stop-color="#e3c26e"/><stop offset="1" stop-color="#7a5a1e"/></linearGradient></defs><circle cx="12" cy="12" r="10.5" fill="none" stroke="url(#bg)" stroke-width="2"/><path d="M12 12 L12 1.5 A10.5 10.5 0 0 1 13.78 1.65 Z" fill="#c41f2d"/><circle cx="12" cy="12" r="3" fill="url(#bg)"/></svg><span class="brass">Edge Club</span><small>зал</small></a>
-  <div class="links"><a href="#tables">Столы</a><a href="#pool">Пул</a><a href="#kassa">Касса</a><a href="#warmup">Разминка</a><a href="#rules">Правила дома</a></div>
+  <div class="links"><a href="#tables">Роботы</a><a href="#pool">Вложиться самому</a><a href="#kassa">Касса</a><a href="#warmup">Разминка</a><a href="#rules">Правила дома</a></div>
   <a class="to-strict" href="../kabinet/">Вход</a>
   <a class="to-strict alt" href="../">Строгая версия</a>
 </div></nav>
@@ -144,28 +144,29 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 <section class="felt hero"><div class="wrap">
   <div>
     <span class="open"><i></i>зал открыт · <span id="stamp"></span></span>
-    <h1>Два стола в игре</h1>
+    <h1>Два робота в игре</h1>
+    <p class="lede" style="margin:10px 0 6px">Две программы сами торгуют криптовалютой на бирже, на настоящие деньги. Каждый робот играет за своим столом.</p>
     <div class="bignum brass num" id="big"></div>
-    <p class="lede">с 1 декабря, по цене условного пая: 1 декабря пай стоил 100. Новые деньги входят по текущей цене и её не двигают.</p>
+    <p class="lede" id="bigSub">С 1 декабря.</p>
     <div class="facts" id="facts"></div>
     <div class="spark" aria-hidden="true"><svg id="spark"></svg></div>
   </div>
-  <figure class="wheel"><canvas id="wheel" aria-hidden="true"></canvas><figcaption>Каждая закрытая сделка — шпилька на борту колеса: латунь — плюс, красная — минус. Зелёная лунка — преимущество заведения, 1/37.</figcaption></figure>
+  <figure class="wheel"><canvas id="wheel" aria-hidden="true"></canvas><figcaption>Шпильки на колесе — это сделки. Латунные в плюс, красные в минус.</figcaption></figure>
 </div></section>
 <div class="rail" aria-hidden="true"></div>
 
 <section class="felt band" id="tables"><div class="wrap">
   <h2 class="brass">Столы</h2>
-  <p class="sub">Две боевые стратегии на Lighter, на настоящих деньгах. У каждой свой счёт, стоп стоит на бирже вместе со входом, размер ставки считается только от стопа.</p>
+  <p class="sub">У каждого робота свой стол, то есть свой счёт на бирже. Вместе со ставкой робот сразу ставит заявку на закрытие. Если цена пойдёт против него, биржа закроет сделку с небольшим проигрышем, известным заранее. Ставка — это сколько робот рискует в одной сделке, 3 % счёта.</p>
   <div class="tables" id="cards"></div>
 </div></section>
 <div class="rail" aria-hidden="true"></div>
 
 <section class="felt band" id="pool"><div class="wrap pool">
   <div>
-    <h2 class="brass">Отдельный стол</h2>
-    <p class="sub">«Импульс» в открытом пуле биржи Bullet. Вкладчик садится за этот стол сам, напрямую на бирже, — деньги не проходят через нас. В цену пая этот стол не входит.</p>
-    <a class="to-strict big" id="poolLink" href="#" target="_blank" rel="noopener">Открыть пул на Bullet ↗</a>
+    <h2 class="brass">Стол для всех</h2>
+    <p class="sub">Тот же «Импульс» играет и на другой бирже, Bullet. За этот стол может сесть любой: вкладываете сами, прямо на бирже, через нас деньги не идут. В общий счёт двух столов он не входит.</p>
+    <a class="to-strict big" id="poolLink" href="#" target="_blank" rel="noopener">Открыть на бирже Bullet ↗</a>
   </div>
   <div id="poolCard"></div>
 </div></section>
@@ -174,21 +175,21 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 <section class="band dark" id="kassa"><div class="wrap kassa">
   <div>
     <h2 class="brass">Касса</h2>
-    <p class="sub" style="margin-bottom:22px">Счёт ведётся в паях. Взносы и суммы в зал не выносятся — только цена пая и доли столов.</p>
+    <p class="sub" style="margin-bottom:22px">Деньги двух столов лежат в общем котле, он поделён на паи, как в паевом фонде. 1 декабря пай стоил 100. Суммы здесь не показываем, только цену пая и доли столов.</p>
     <div class="plaque"><div class="l">Цена пая</div><div class="v brass num" id="unit"></div><div class="s" id="unitSub"></div></div>
     <div class="chips" id="chips"></div>
   </div>
   <div>
     <ul class="ledger" id="ledger"></ul>
-    <dl class="house"><dt>Комиссия дома</dt><dd style="color:var(--chalk)">15 % от прибыли сверх высшей точки — при выводе денег или 31 декабря; за отыгрыш просадки дом второй раз не берёт</dd><dt>Взнос</dt><dd>по цене пая в момент перевода; доли остальных не пересчитываются</dd><dt>Вывод</dt><dd>паи сдаются по текущей цене</dd><dt>Деньги</dt><dd>лежат на счетах бирж, а не у управляющего; бот может торговать, но не может выводить</dd></dl>
+    <dl class="house"><dt>Комиссия дома</dt><dd style="color:var(--chalk)">15 % с новой прибыли, при выводе денег или 31 декабря. Пока не отыгран прошлый минус, дом ничего не берёт</dd><dt>Взнос</dt><dd>паи по сегодняшней цене, у остальных ничего не меняется</dd><dt>Вывод</dt><dd>паи выкупаются по сегодняшней цене</dd><dt>Деньги</dt><dd>лежат на бирже, у управляющего их нет. Робот умеет только торговать, вывести деньги не может</dd></dl>
     <p style="margin:26px 0 0"><a class="to-strict big" href="../kabinet/">Касса участника — ваша часть в долларах →</a></p>
   </div>
 </div></section>
 
 <section class="felt band" id="warmup"><div class="wrap">
   <h2 class="brass">Разминка</h2>
-  <p class="sub">Столы без денег: стратегии в бумажной обкатке. За боевой стол пускают, когда наберётся заданное число сделок и сумма не пересечёт стоп-линию. Счёт в R — риск одной ставки.</p>
-  <div class="scroll"><table class="stack" id="ptab"><thead><tr><th>Стол</th><th>Сделок до решения</th><th class="r">Сумма</th><th class="r">С трением</th><th class="r">Просадка</th><th class="r">Стоп-линия</th></tr></thead><tbody></tbody></table></div>
+  <p class="sub">Прежде чем сесть за настоящий стол, новый робот играет понарошку, по настоящим ценам. Для каждого заранее задано, сколько сделок он должен сыграть и ниже какой черты не опускаться. Счёт здесь в ставках.</p>
+  <div class="scroll"><table class="stack" id="ptab"><thead><tr><th>Робот</th><th>Сделок до решения</th><th class="r">Итог</th><th class="r">С комиссиями</th><th class="r">Худшее падение</th><th class="r">Красная черта</th></tr></thead><tbody></tbody></table></div>
   <p class="small" style="color:var(--mute);margin-top:14px" id="pmade"></p>
 </div></section>
 <div class="rail" aria-hidden="true"></div>
@@ -197,19 +198,19 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
   <h2 class="brass">Правила дома</h2>
   <p class="sub">Не меняются от удачной или неудачной недели.</p>
   <div class="rules">
-    <div class="rule"><span class="rn brass">I</span><h3>Ставка — 3 % счёта</h3><p>Размер позиции считается от расстояния до стопа. Плечо — следствие расчёта, а не азарт.</p></div>
-    <div class="rule"><span class="rn brass">II</span><h3>Стоп с первой секунды</h3><p>Заявка на стоп уходит на биржу вместе со входом. Ликвидация всегда дальше стопа.</p></div>
-    <div class="rule"><span class="rn brass">III</span><h3>Решает число сделок</h3><p>У каждого стола заранее назначены число сделок до разбора и стоп-линия. Хорошая неделя не повод поднять ставку.</p></div>
-    <div class="rule"><span class="rn brass">IV</span><h3>Проверка до зала</h3><p>Правило сначала проходит стенд с измеренными издержками, потом бумажную разминку, и только потом деньги.</p></div>
-    <div class="rule"><span class="rn brass">V</span><h3>Доля дома — 15 % выигрыша</h3><p>Только с новой прибыли сверх высшей точки: при выводе денег или 31 декабря. Цена пая в кассе — до неё.</p></div>
-    <div class="rule"><span class="rn brass">VI</span><h3>Проигрыши на виду</h3><p>Убыточные сделки и просадки показаны так же крупно, как выигрыши. Задним числом ничего не стирается.</p></div>
+    <div class="rule"><span class="rn brass">I</span><h3>Ставка — 3 % счёта</h3><p>Перед сделкой робот считает, сколько проиграет, если ошибся. Больше 3 % счёта не ставит.</p></div>
+    <div class="rule"><span class="rn brass">II</span><h3>Защита ставится сразу</h3><p>Заявка на закрытие уходит на биржу вместе со ставкой и сработает, даже если робот отключится.</p></div>
+    <div class="rule"><span class="rn brass">III</span><h3>Решает число сделок</h3><p>Сколько сделок у стола до разбора и где его красная черта, решено заранее. После удачной недели ставку не поднимаем.</p></div>
+    <div class="rule"><span class="rn brass">IV</span><h3>Проверка до зала</h3><p>Сначала робота прогоняем на ценах прошлых лет с настоящими комиссиями, потом он играет понарошку. И только после этого садится играть на деньги.</p></div>
+    <div class="rule"><span class="rn brass">V</span><h3>Доля дома — 15 % выигрыша</h3><p>Только с новой прибыли, при выводе денег или 31 декабря. Пока не отыгран прошлый минус, дом ничего не берёт. Цена пая в кассе показана до этой доли.</p></div>
+    <div class="rule"><span class="rn brass">VI</span><h3>Проигрыши на виду</h3><p>Проигранные сделки показаны так же, как выигранные. Задним числом ничего не стираем.</p></div>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <div><span class="brass serif" style="font-weight:700;font-size:20px">Edge Club</span> · edgeclub.one<br>Систематические стратегии на криптовалютных перпетуалах. <a href="../">Строгая версия</a> — те же цифры без сукна.</div>
-  <div>Прошлый результат не обещает будущий. Сделки с плечом могут потерять весь счёт стола; поэтому у каждого стола свой счёт и свой предел.</div>
+  <div><span class="brass serif" style="font-weight:700;font-size:20px">Edge Club</span> · edgeclub.one<br>Торговые роботы на криптобирже. <a href="../">Строгая версия</a> — те же цифры без сукна.</div>
+  <div>Прошлые результаты ничего не гарантируют. Роботы торгуют с плечом, то есть сделками больше, чем денег на счёте, и счёт стола можно проиграть полностью. Поэтому у каждого стола отдельный счёт.</div>
 </div></footer>
 
 <script>
@@ -217,18 +218,19 @@ const M='−';
 const f=(x,d=2)=>Math.abs(x).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(x,d=1)=>(x<0?M:(x>0?'+':''))+f(x,d)+' %';
 const rr=x=>x==null?'—':(x<0?M:(x>0?'+':''))+f(x)+'R';
+const st=x=>x==null?'—':Math.abs(x)<.05?'0 ставок':(x<0?M:'+')+f(x,1)+' ставки';
 const plural=(k,a,b,c)=>k%10===1&&k%100!==11?a:(k%10>=2&&k%10<=4&&(k%100<10||k%100>=20)?b:c);
 const META={
- autobot:{n:'Автобот',suit:'♠',red:false,rank:'A',a:'Следует за трендом: ждёт разворота на 15 минутах, подтверждённого часом, и держит позицию, пока тренд не сломается.',m:'ETH · BNB · XRP · Lighter',since:'1 дек',goal:null,prior:'До 1 дек играл на прежнем счёте: 218 сделок, +46,9R.',terms:[['Ставка','3 % счёта'],['Позиций','до 3 сразу'],['Дневной стоп','−15 %']],rot:'-1.4deg'},
- impulse:{n:'Импульс',suit:'♥',red:true,rank:'K',a:'Входит по резкому ходу цены, выходит по цели или стопу на половине хода. Позиция живёт не дольше 6 часов.',m:'ETH · Lighter',since:'1 дек',goal:60,terms:[['Ставка','3 % счёта'],['Позиций','одна, до 6 ч'],['Тормоз','стоп при −10R']],rot:'.8deg'},
- pool:{n:'Impulse ETH',suit:'♦',red:true,rank:'Q',a:'Та же стратегия в открытом пуле биржи Bullet.',m:'ETH · Bullet',since:'9 дек',goal:60,terms:[['Ставка','3 % пула'],['Управляющему','15 % прибыли'],['Вывод','без комиссии, через очередь']],rot:'.6deg'}
+ autobot:{n:'Автобот',suit:'♠',red:false,rank:'A',a:'Ищет момент, когда цена развернулась и пошла в одну сторону, и держит сделку, пока движение не кончится.',m:'эфир · BNB · XRP',since:'1 дек',goal:null,prior:'С 25 июля по 29 ноября играл на другом счёте: 218 сделок, в сумме +46,9 ставки.',terms:[['Ставка','3 % счёта'],['Сделок сразу','до 3'],['Стоп на день','−15 %']],rot:'-1.4deg'},
+ impulse:{n:'Импульс',suit:'♥',red:true,rank:'K',a:'Заходит после резкого скачка цены. Выходит, когда цена прошла дальше или откатилась на половину скачка. Дольше 6 часов не держит.',m:'эфир',since:'1 дек',goal:60,terms:[['Ставка','3 % счёта'],['Сделок сразу','одна, до 6 ч'],['Стоп','после −10 ставок']],rot:'.8deg'},
+ pool:{n:'Импульс · для всех',suit:'♦',red:true,rank:'Q',a:'Тот же «Импульс» на бирже Bullet. Сюда можно вложиться самому.',m:'эфир · биржа Bullet',since:'9 дек',goal:60,terms:[['Ставка','3 % счёта'],['Управляющему','15 % прибыли'],['Вывод','без комиссии, через очередь']],rot:'.6deg'}
 };
 function boot(X,PP){
  const T=X.trades,last=X.idx,S=['autobot','impulse'].map(k=>({k,...META[k],...X.strat[k]}));
  document.getElementById('stamp').textContent=X.stamp+' МСК';
- const big=document.getElementById('big');big.textContent=pct(last-100);if(last<100)big.classList.add('neg');
+ const big=document.getElementById('big');big.textContent=pct(last-100);if(last<100)big.classList.add('neg');document.getElementById('bigSub').textContent=`С 1 декабря: было 100 $, стало ${f(last,1)} $. Новые взносы на этот процент не влияют.`;
  const wins=T.filter(t=>t[8]>0).length;
- document.getElementById('facts').innerHTML=[[f(last,1),'пай'],[pct(X.today,2),'сегодня'],...(X.today_closed?[X.today_closed[0]?[pct(X.today_closed[1],2),'закрыто сегодня']:['0','закрытых сделок сегодня']]:[]),[pct(X.dd),'худшая просадка'],[`${T.length}`,`сделок, ${wins} в плюс`]].map(x=>`<div class="${x[0].startsWith(M)?'neg':''}"><b>${x[0]}</b> <span>${x[1]}</span></div>`).join('');
+ document.getElementById('facts').innerHTML=[[pct(X.today,2),'сегодня'],...(X.today_closed?[X.today_closed[0]?[pct(X.today_closed[1],2),'закрыто сегодня']:['0','закрытых сделок сегодня']]:[]),[pct(X.dd),'самое большое падение'],[`${T.length}`,`сделок: ${wins} в плюс, ${T.length-wins} в минус`]].map(x=>`<div class="${x[0].startsWith(M)?'neg':''}"><b>${x[0]}</b> <span>${x[1]}</span></div>`).join('');
  /* латунная лента пая */
  const sp=document.getElementById('spark'),H=X.H;
  const drawSpark=()=>{const W=sp.clientWidth,Hh=sp.clientHeight,vs=H.map(h=>h[1]),lo=Math.min(...vs,100)-1,hi=Math.max(...vs)+1,t0=H[0][0],t1=H[H.length-1][0];
@@ -240,13 +242,13 @@ function boot(X,PP){
  const card=z=>{
   const tr=(z.tr||T.filter(t=>t[1]===z.n)).slice().reverse(),mx=Math.max(...tr.map(t=>Math.abs(t[8])),1);
   const idx=`<span class="${z.red?'red':''}">${z.rank}<i>${z.suit}</i></span>`;
-  const prog=z.goal?`<div class="meter" aria-label="${z.k} из ${z.goal} сделок"><b style="width:${Math.min(100,z.k/z.goal*100)}%"></b></div><p class="small">разбор после ${z.goal} сделок, сейчас ${z.k}</p>`:`<p class="small" style="margin-top:12px">${z.prior}</p>`;
+  const prog=z.goal?`<div class="meter" aria-label="${z.k} из ${z.goal} сделок"><b style="width:${Math.min(100,z.k/z.goal*100)}%"></b></div><p class="small">Через ${z.goal} сделок решим, оставлять ли его. Сыграно ${z.k}.</p>`:`<p class="small" style="margin-top:12px">${z.prior}</p>`;
   return `<article class="card" style="--r:${z.rot}"><div class="idx">${idx}</div><div class="idx b">${idx}</div>
    <h3>${z.n}</h3><p class="meta">${z.m} · с ${z.since}</p>
    <div class="res${z.ret<0?' neg':''}">${pct(z.ret)}</div>
-   <div class="row"><span>сумма <b>${rr(z.R)}</b></span>${z.share!=null?`<span>доля банка <b>${f(z.share,0)} %</b></span>`:`<span>сделок <b>${z.k}</b></span>`}</div>
+   <div class="row"><span>в ставках <b>${st(z.R).replace(' ставки','').replace(' ставок','')}</b></span>${z.share!=null?`<span>доля денег <b>${f(z.share,0)} %</b></span>`:`<span>сделок <b>${z.k}</b></span>`}</div>
    <div class="pins">${tr.map(t=>bar(t[8],mx,`${t[0]}: ${pct(t[8])}`)).join('')}</div>
-   <p class="small">${z.k} ${plural(z.k,'сделка','сделки','сделок')}, в плюс ${z.w} · худшая просадка ${z.dd?rr(z.dd):'0R'}</p>
+   <p class="small">${z.k} ${plural(z.k,'сделка','сделки','сделок')}, в плюс ${z.w} · самое большое падение ${st(z.dd)}</p>
    ${prog}<dl class="terms">${z.terms.map(t=>`<dt>${t[0]}</dt><dd>${t[1]}</dd>`).join('')}</dl></article>`};
 document.getElementById('cards').innerHTML=S.map(card).join('');
 if(X.pool){const PO={...META.pool,...X.pool,tr:X.pool.trades};document.getElementById('poolCard').innerHTML=card(PO);document.getElementById('poolLink').href=X.pool.url}else document.getElementById('pool').hidden=true;
@@ -256,12 +258,12 @@ if(X.pool){const PO={...META.pool,...X.pool,tr:X.pool.trades};document.getElemen
  const chip=(n,face,edge)=>{const h=(n-1)*7+28;let g='';for(let i=0;i<n;i++){const y=h-15-i*7;g+=`<g transform="translate(0 ${y})"><ellipse cx="34" cy="6" rx="30" ry="9" fill="${edge}"/><rect x="4" y="0" width="60" height="6" fill="${edge}"/><ellipse cx="34" cy="0" rx="30" ry="9" fill="${face}"/><ellipse cx="34" cy="0" rx="20" ry="6" fill="none" stroke="rgba(255,255,255,.5)" stroke-dasharray="4 4"/></g>`}return `<svg width="68" height="${h}" viewBox="0 0 68 ${h}" aria-hidden="true">${g}</svg>`};
  const CH=[['#1b1b1b','#3a3a3a'],['#b51d2a','#7d121c']];
  document.getElementById('chips').innerHTML=S.map((z,i)=>{const n=Math.max(1,Math.round(z.share/4));return `<figure>${chip(n,CH[i][0],CH[i][1])}<figcaption><b>${f(z.share,0)} %</b>${z.n}</figcaption></figure>`}).join('');
- document.getElementById('ledger').innerHTML=X.flows.map(x=>`<li><span class="d">${x[0]}</span><span>${x[1]}${x[3]?` Касса выросла на ${f(x[3],1)} %.`:''}</span><span class="p brass">по ${f(x[2],1)}</span></li>`).join('');
+ document.getElementById('ledger').innerHTML=X.flows.map(x=>`<li><span class="d">${x[0]}</span><span>${x[1].replace(' на Lighter','')}${x[3]?` Денег стало больше на ${f(x[3],1)} %.`:''}</span><span class="p brass">по ${f(x[2],1)}</span></li>`).join('');
  /* разминка */
- const neg=v=>typeof v==='string'&&v.startsWith(M),sub=x=>(x||'').split(' · ').filter(t=>!/профиль|^с \d/.test(t)).join(' · '),nm=x=>(x||'').replace('WIDESTOP','Широкий стоп');
+ const neg=v=>typeof v==='string'&&v.startsWith(M),sub=x=>(x||'').split(' · ').filter(t=>!/профиль|^с \d|^Dual Thrust|^риск /.test(t)).map(t=>t.replace('always-in SuperTrend','всегда в сделке').replace('с трением','с комиссиями').replace('счёт ','на счёте ').replace('дневки','раз в день').replace('QQQ, SPY','фонды акций США')).join(' · '),nr=v=>typeof v==='string'?v.replace(/R\b/g,''):v,nm=x=>(x||'').replace('WIDESTOP','Широкий стоп');
  if(PP&&PP.rows){
-  document.querySelector('#ptab tbody').innerHTML=PP.rows.map(p=>`<tr><td><span class="nm">${nm(p.name)}</span><span class="sb">${sub(p.sub)}${p.state==='bad'?' · <span style="color:var(--red-t)">стоп-линия пробита</span>':''}</span></td><td data-l="Сделок до решения">${p.of?`<span class="prog"><i><b style="width:${Math.min(100,p.n/p.of*100)}%"></b></i>${p.n} из ${p.of}</span>`:`${p.n} ${plural(p.n,'сделка','сделки','сделок')}`}</td><td class="r${neg(p.main)?' neg':''}" data-l="Сумма">${p.main||'—'}</td><td class="r${neg(p.alt)?' neg':''}" data-l="С трением">${p.alt||'—'}</td><td class="r${neg(p.dd)?' neg':''}" data-l="Просадка">${p.dd||'—'}</td><td class="r" data-l="Стоп-линия">${(p.kill||'—').replace(/^(сумма|с трением|тейкер Bitget|книга Bitget) /,'')}</td></tr>`).join('');
-  document.getElementById('pmade').textContent=`Разминка обновлена ${PP.made}, после каждой закрытой сделки.`;
+  document.querySelector('#ptab tbody').innerHTML=PP.rows.map(p=>`<tr><td><span class="nm">${nm(p.name)}</span><span class="sb">${sub(p.sub)}${p.state==='bad'?' · <span style="color:var(--red-t)">ниже красной черты</span>':''}</span></td><td data-l="Сделок до решения">${p.of?`<span class="prog"><i><b style="width:${Math.min(100,p.n/p.of*100)}%"></b></i>${p.n} из ${p.of}</span>`:`${p.n} ${plural(p.n,'сделка','сделки','сделок')}`}</td><td class="r${neg(p.main)?' neg':''}" data-l="Итог">${nr(p.main)||'—'}</td><td class="r${neg(p.alt)?' neg':''}" data-l="С комиссиями">${nr(p.alt)||'—'}</td><td class="r${neg(p.dd)?' neg':''}" data-l="Худшее падение">${nr(p.dd)||'—'}</td><td class="r" data-l="Красная черта">${nr((p.kill||'—').replace(/^(сумма|с трением|тейкер Bitget|книга Bitget) /,''))}</td></tr>`).join('');
+  document.getElementById('pmade').textContent=`Обновлено ${PP.made}, после каждой закрытой сделки.`;
  }else document.getElementById('warmup').hidden=true;
  wheel(T);
 }

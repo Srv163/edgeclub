@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Edge Club</title>
-<meta name="description" content="Edge Club — систематические стратегии на криптовалютных перпетуалах: результат в процентах от условного пая, сделки и правила риска.">
+<title>Edge Club — два торговых робота на криптобирже</title>
+<meta name="description" content="Edge Club — два торговых робота, которые сами торгуют криптовалютой на бирже на настоящих деньгах. Результат, сделки и правила.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -54,6 +54,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px m
 .wheel canvas{flex:1;min-height:0;width:100%;display:block;touch-action:pan-y}
 .wheel figcaption{font-size:13px;line-height:1.35;color:var(--mute);text-align:center;text-wrap:balance;margin-top:6px}
 .stamp{font-size:14px;color:var(--mute);margin-top:18px}
+.intro{font-size:19px;line-height:1.5;margin:18px 0 0;max-width:52ch}
 .stamp b{color:var(--ink);font-weight:600}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-right:6px;animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.25}}
@@ -120,7 +121,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12 L12 1.5 A10.5 10.5 0 0 1 13.78 1.65 Z" fill="var(--red)"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Edge Club</a>
-  <div class="links"><a href="#live">Стратегии</a><a href="#pool">Пул Bullet</a><a href="#capital">Капитал</a><a href="#paper">Обкатка</a><a href="#method">Как считаем</a></div>
+  <div class="links"><a href="#live">Роботы</a><a href="#pool">Вложиться самому</a><a href="#capital">Деньги</a><a href="#paper">Без денег</a><a href="#method">Правила</a></div>
   <a class="btn ghost" href="/kabinet/">Вход</a>
   <a class="btn ghost" href="/zal/">Зал</a>
 </div></nav>
@@ -129,34 +130,35 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 <section class="band"><div class="wrap first">
   <p class="sample" id="sample"></p>
   <div class="head">
-    <div><h1 id="title">Две стратегии на Lighter</h1><div class="stamp"><span class="dot"></span>обновлено <b id="stamp"></b><br>баланс — с бирж, сделки — из журналов ботов</div></div>
-    <figure class="wheel"><canvas id="wheel" aria-hidden="true"></canvas><figcaption>Колесо сделок: каждая закрытая сделка — столбик на ободе, вверх — плюс, вниз — минус. Красная лунка — край заведения, 1/37.</figcaption></figure>
+    <div><h1 id="title">Два торговых робота</h1><p class="intro">Две программы сами торгуют криптовалютой на бирже. Человек в сделки не вмешивается, деньги настоящие. Заработать робот может и когда цена растёт, и когда падает. Ниже все их сделки и сколько они заработали.</p><div class="stamp"><span class="dot"></span>обновлено <b id="stamp"></b><br>баланс берём прямо со счёта на бирже, сделки из журналов роботов</div></div>
+    <figure class="wheel"><canvas id="wheel" aria-hidden="true"></canvas><figcaption>Каждый столбик на колесе — одна сделка. Вверх в плюс, вниз в минус.</figcaption></figure>
   </div>
   <div class="kpis" id="kpis"></div>
-  <div class="fig" id="fig" role="img" aria-label="Цена условного пая с 1 декабря, старт 100"><svg id="chart"></svg></div>
-  <div class="legend"><span><i style="background:var(--ink)"></i>выше старта</span><span><i style="background:var(--red)"></i>ниже старта</span><span><i style="border-top:2px dashed var(--mute);height:0"></i>старт, 100</span><span>столбики внизу — изменение за день</span></div>
+  <div class="fig" id="fig" role="img" aria-label="Сколько стало из каждых 100 долларов, вложенных 1 декабря"><svg id="chart"></svg></div>
+  <div class="legend"><span><i style="background:var(--ink)"></i>выше 100</span><span><i style="background:var(--red)"></i>ниже 100</span><span><i style="border-top:2px dashed var(--mute);height:0"></i>вложено 100 $</span><span>столбики внизу: итог дня</span></div>
 </div></section>
 
 <section class="band alt" id="live"><div class="wrap">
-  <h2>Боевые форварды</h2>
-  <p class="lede">Стратегии на настоящих деньгах. У каждой свой счёт, стоп стоит на бирже вместе со входом, размер позиции считается только от стопа.</p>
+  <h2>Роботы</h2>
+  <p class="lede">У каждого робота свой счёт на бирже, и он сам решает, когда покупать и когда продавать. Вместе с каждой сделкой робот ставит на бирже заявку на закрытие. Если цена пойдёт против него, биржа закроет сделку с небольшим убытком, размер которого известен заранее.</p>
+  <p class="lede">Результат считаем ещё и в ставках. Ставка — это сколько робот рискует в одной сделке, у нас 3 % счёта. Например, +2 ставки — это прибыль, равная двум таким рискам.</p>
   <div id="strats"></div>
 </div></section>
 
 <section class="band" id="pool"><div class="wrap">
-  <h2>Пул на Bullet</h2>
-  <p class="lede">Отдельно от двух стратегий выше: «Импульс» в открытом пуле биржи Bullet. Вкладчик заходит в пул сам, напрямую на бирже, деньги не проходят через нас. В цену пая пул не входит.</p>
+  <h2>Вложиться самому</h2>
+  <p class="lede">Тот же «Импульс» работает ещё на одной бирже, Bullet. Там к нему может присоединиться любой: вкладываете сами, прямо на бирже, через нас деньги не идут. В общий результат выше этот счёт не входит.</p>
   <div id="poolCard"></div>
 </div></section>
 
 <section class="band alt" id="capital"><div class="wrap cap">
   <div>
-    <h2>Капитал</h2>
-    <p class="lede" style="margin-bottom:14px">Считаем в условных паях. 1 декабря пай стоил 100. Новые деньги входят по текущей цене пая и её не меняют, поэтому цена пая — чистый результат стратегий.</p>
+    <h2>Как считаем деньги</h2>
+    <p class="lede" style="margin-bottom:14px">Деньги двух роботов лежат в общем котле, он поделён на паи, как в паевом фонде. 1 декабря пай стоил 100. Новый взнос покупает паи по сегодняшней цене, поэтому цена пая меняется только от того, как торгуют роботы.</p>
     <div class="num huge tn" id="capTotal"></div>
     <p class="small" id="capSub"></p>
     <div class="stackbar" id="capBar"></div><div class="stacklab" id="capLab"></div>
-    <p class="small">Доли стратегий в капитале. Деньги лежат на счетах бирж, а не у управляющего. Бот может торговать, но не может выводить.</p>
+    <p class="small">Сколько денег у каждого робота. Деньги лежат на бирже, у управляющего их нет. Робот умеет только торговать, вывести деньги он не может.</p>
   </div>
   <div>
     <ul class="flows" id="flows"></ul>
@@ -165,37 +167,37 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 </div></section>
 
 <section class="band" id="paper"><div class="wrap">
-  <h2>В обкатке</h2>
-  <p class="lede">Бумажные форварды без денег. На боевой счёт стратегия попадает, когда наберёт заданное число сделок и не пересечёт стоп-линию. Сумма — в R, где R — риск одной сделки.</p>
-  <div class="scroll"><table class="stack" id="ptab"><thead><tr><th>Стратегия</th><th>Рынок</th><th>Сделок до решения</th><th class="r">Сумма</th><th class="r">С трением</th><th class="r">Просадка</th><th class="r">Стоп-линия</th></tr></thead><tbody></tbody></table></div>
-  <p class="small"><span id="pmade"></span>Четыре пробоя сессии — варианты одного правила, а не четыре независимых подтверждения.</p>
+  <h2>Пока без денег</h2>
+  <p class="lede">Прежде чем получить деньги, новый робот торгует понарошку, по настоящим ценам. Для каждого заранее задано, сколько сделок он должен сделать и ниже какой черты не опускаться. Если справился, получает настоящий счёт. Итог здесь в ставках.</p>
+  <div class="scroll"><table class="stack" id="ptab"><thead><tr><th>Робот</th><th>Что торгует</th><th>Сделок до решения</th><th class="r">Итог</th><th class="r">С комиссиями</th><th class="r">Худшее падение</th><th class="r">Красная черта</th></tr></thead><tbody></tbody></table></div>
+  <p class="small"><span id="pmade"></span>Четыре «пробоя сессии» — это один робот в четырёх настройках.</p>
 </div></section>
 
 
 <section class="band alt" id="method"><div class="wrap">
-  <h2>Как считаем</h2>
-  <p class="lede">Правила, которые не меняются от удачной или неудачной недели.</p>
+  <h2>Правила</h2>
+  <p class="lede">Их не меняем, как бы ни прошла неделя.</p>
   <div class="grid2">
-    <div class="rule"><h3>Риск 3 % на сделку</h3><p>Размер позиции считается от расстояния до стопа, а не от желаемой прибыли. Плечо — следствие этого расчёта, а не ставка.</p></div>
-    <div class="rule"><h3>Стоп на бирже с первой секунды</h3><p>Заявка на стоп уходит вместе со входом. Ликвидация всегда дальше стопа, у автобота — дальше всех стопов вместе.</p></div>
-    <div class="rule"><h3>Решение — по числу сделок</h3><p>Каждой стратегии заранее назначены число сделок до разбора и стоп-линия. Хорошая неделя не повод добавить денег, плохая — не повод выключить.</p></div>
-    <div class="rule"><h3>История с измеренными издержками</h3><p>Перед форвардом правило проходит стенд: комиссии и проскальзывание взяты из замеров стакана, два независимых движка сводятся сделка в сделку.</p></div>
-    <div class="rule"><h3>Комиссия 15 % сверх высшей точки</h3><p>Только с новой прибыли: при выводе денег или 31 декабря. За отыгрыш просадки комиссия второй раз не берётся. Цена пая на сайте — до комиссии.</p></div>
-    <div class="rule"><h3>Минусы на виду</h3><p>Убыточные сделки, просадки и проваленные проверки показаны так же крупно, как прибыль. Ничего не удаляется задним числом.</p></div>
+    <div class="rule"><h3>Не больше 3 % на сделку</h3><p>Перед сделкой робот считает, сколько потеряет, если ошибся. Больше 3 % счёта он не рискует и размер сделки подбирает под это.</p></div>
+    <div class="rule"><h3>Защита ставится сразу</h3><p>Заявка на закрытие уходит на биржу вместе со сделкой. Если робот или сервер отключатся, она всё равно сработает.</p></div>
+    <div class="rule"><h3>Решаем по числу сделок</h3><p>Сколько сделок дать роботу и где его красная черта, решаем заранее. После удачной недели денег не добавляем, после неудачной не выключаем.</p></div>
+    <div class="rule"><h3>Сначала проверка</h3><p>Робота прогоняем на ценах нескольких прошлых лет с настоящими комиссиями биржи. Потом он торгует понарошку. И только после этого получает деньги.</p></div>
+    <div class="rule"><h3>Комиссия 15 % с новой прибыли</h3><p>Удерживается при выводе денег или 31 декабря. Если был минус, его сначала нужно отыграть, за это комиссию не берём. Цифры на сайте показаны до комиссии.</p></div>
+    <div class="rule"><h3>Минусы на виду</h3><p>Убыточные сделки и неудачные проверки показаны так же, как прибыльные. Задним числом ничего не удаляем.</p></div>
   </div>
 </div></section>
 </main>
 
 <footer class="band"><div class="wrap">
-  <div><b style="color:var(--ink);font:800 17px Geologica,sans-serif">Edge Club</b> <span>· edgeclub.one</span><br>Систематические стратегии на криптовалютных перпетуалах. Вторая версия сайта — <a href="/zal/">«Зал»</a>: тот же счёт за игорным столом.</div>
-  <div>Прошлый результат не обещает будущий. Сделки с плечом могут потерять весь счёт стратегии; поэтому у каждой свой счёт и свой предел.</div>
+  <div><b style="color:var(--ink);font:800 17px Geologica,sans-serif">Edge Club</b> <span>· edgeclub.one</span><br>Торговые роботы на криптобирже. Есть вторая версия сайта, <a href="/zal/">«Зал»</a>, с теми же цифрами в виде казино.</div>
+  <div>Прошлые результаты ничего не гарантируют. Роботы торгуют с плечом, то есть сделками больше, чем денег на счёте, и счёт робота можно потерять полностью. Поэтому у каждого робота отдельный счёт.</div>
 </div></footer>
 
 <script>
 function boot(X,PP){
 const META={
- autobot:{n:'Автобот',a:'Следует за трендом. Ждёт разворота на 15 минутах, подтверждённого часом, и держит позицию, пока тренд не сломается.',m:'ETH · BNB · XRP',tf:'15 минут',v:'Lighter',since:'1 дек',goal:null,terms:[['Риск','3 % счёта на сделку'],['Позиций','до 3 одновременно'],['Дневной стоп','−15 %, всё закрывается']],prior:'До 1 дек торговал на прежнем счёте: 218 сделок, +46,9R (25 июля — 29 ноября).'},
- impulse:{n:'Импульс',a:'Входит по резкому ходу цены, выходит по цели или стопу на половине этого хода. Позиция живёт не дольше 6 часов.',m:'ETH',tf:'15 минут',v:'Lighter',since:'1 дек',goal:60,terms:[['Риск','3 % счёта на сделку'],['Позиций','одна, до 6 часов'],['Тормоз','входы стоп при сумме −10R']]},
+ autobot:{n:'Автобот',a:'Ищет момент, когда цена развернулась и пошла в одну сторону, и держит сделку, пока движение не кончится.',m:'эфир, BNB, XRP',tf:'проверяет рынок раз в 15 минут',v:'биржа Lighter',since:'1 дек',goal:null,terms:[['Риск','до 3 % счёта в сделке'],['Сделок сразу','до 3'],['Стоп на день','при −15 % закрывает всё']],prior:'С 25 июля по 29 ноября торговал на другом счёте: 218 сделок, в сумме +46,9 ставки.'},
+ impulse:{n:'Импульс',a:'Заходит в сделку после резкого скачка цены. Выходит, когда цена прошла дальше или откатилась на половину скачка. Дольше 6 часов сделку не держит.',m:'эфир',tf:'проверяет рынок раз в 15 минут',v:'биржа Lighter',since:'1 дек',goal:60,terms:[['Риск','до 3 % счёта в сделке'],['Сделок сразу','одна, до 6 часов'],['Стоп','выключится после −10 ставок']]},
 };
 const S=['autobot','impulse'].map(k=>({...META[k],...X.strat[k]}));
 const T=X.trades;
@@ -203,15 +205,17 @@ const M='−';
 const f=(x,d=2)=>Math.abs(x).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(x,d=1)=>(x<0?M:(x>0?'+':''))+f(x,d)+' %';
 const rr=x=>x==null?'—':(x<0?M:(x>0?'+':''))+f(x)+'R';
+const st=x=>x==null?'—':Math.abs(x)<.05?'0 ставок':(x<0?M:'+')+f(x,1)+' ставки';
+const sn=x=>x==null?'—':(x<0?M:x>0?'+':'')+f(x,1);
 const cls=x=>x<0?' class="neg"':'';
 const px=x=>x<10?f(x,5):f(x,2);
 const plural=(k,a,b,c)=>k%10===1&&k%100!==11?a:(k%10>=2&&k%10<=4&&(k%100<10||k%100>=20)?b:c);
 const bar=(v,m,tt)=>`<span title="${tt}"><i class="${v<0?'n':''}" style="${v<0?'top':'bottom'}:50%;height:${Math.max(2,Math.abs(v)/m*50)}%"></i></span>`;
 const last=X.idx,wins=T.filter(t=>t[8]>0).length,sumR=S.reduce((a,z)=>a+z.R,0);
-document.getElementById('sample').textContent='Цифры боевых стратегий обновляются сами каждые 10 минут.';
+document.getElementById('sample').textContent='Цифры обновляются сами каждые 10 минут.';
 document.getElementById('stamp').textContent=X.stamp+' МСК';
-document.getElementById('title').textContent=`Две стратегии на Lighter: ${pct(last-100)} с 1 декабря`;
-const K=[['С 1 декабря',pct(last-100),`пай 100 → ${f(last,1)}`],['За сегодня',pct(X.today,2),'по московскому дню'+(X.today_closed?'<br>'+(X.today_closed[0]?'сделки, закрытые сегодня: '+pct(X.today_closed[1],2):'закрытых сегодня сделок нет'):'')],['Наибольшая просадка',pct(X.dd),'от пика, по точкам раз в 5 минут'],['Сделок',String(T.length),`в плюс ${wins} · вместе ${rr(sumR)}`]];
+document.getElementById('title').textContent=`Два торговых робота: ${pct(last-100)} с 1 декабря`;
+const K=[['С 1 декабря',pct(last-100),`из 100 $ стало ${f(last,1)} $`],['За сегодня',pct(X.today,2),'с полуночи по Москве'+(X.today_closed?'<br>'+(X.today_closed[0]?'сделки, закрытые сегодня: '+pct(X.today_closed[1],2):'закрытых сегодня сделок нет'):'')],['Самое большое падение',pct(X.dd),'от максимума до минимума'],['Сделок',String(T.length),`${wins} в плюс, ${T.length-wins} в минус`]];
 document.getElementById('kpis').innerHTML=K.map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="num${k[1].startsWith(M)?' neg':''}">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
 
 /* ---- график пая: часовые точки, дни по МСК */
@@ -234,7 +238,7 @@ const draw=()=>{
  if(!sm)X.flows.slice(1).forEach((fl,j)=>{const fx=x(fl[4]),ly=12+j*16;g+=`<path d="M${fx},${ly+4} V${y(fl[2])-6}" stroke="var(--mute)" stroke-dasharray="2 3"/><circle cx="${fx}" cy="${y(fl[2])}" r="3.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><text x="${fx-6}" y="${ly+4}" text-anchor="end">${fl[0]}: пополнение</text>`});
  const lx=x(t1);
  g+=`<circle cx="${lx}" cy="${y(last)}" r="5" class="ink"/>`;
- g+=sm?`<text class="big" x="${lx}" y="${y(last)-14}" text-anchor="end">${f(last,1)}</text>`:`<text class="big" x="${lx+12}" y="${y(last)+7}">${f(last,1)}</text><text x="${lx+12}" y="${y(last)+26}">${pct(last-100)}</text><text x="${lx+12}" y="${y0+18}">старт 100</text>`;
+ g+=sm?`<text class="big" x="${lx}" y="${y(last)-14}" text-anchor="end">${f(last,1)}</text>`:`<text class="big" x="${lx+12}" y="${y(last)+7}">${f(last,1)}</text><text x="${lx+12}" y="${y(last)+26}">${pct(last-100)}</text><text x="${lx+12}" y="${y0+18}">вложено 100</text>`;
  const py=Hh-B+30,pm=Math.max(...DY.map(d=>Math.abs(d[2])));
  g+=`<line x1="${L}" x2="${W-R+8}" y1="${py+ph/2}" y2="${py+ph/2}" stroke="var(--hair)"/>`;
  DY.forEach(d=>{const st=Math.max(t0,d[3]),en=Math.min(t1,d[3]+86400),cx=x((st+en)/2),lab=sm?d[0].split(' ')[0]:d[0];
@@ -291,31 +295,32 @@ new ResizeObserver(draw).observe(s);
 document.getElementById('strats').innerHTML=S.map(z=>{
  const tr=T.filter(t=>t[1]===z.n).reverse(),mxT=Math.max(...tr.map(t=>Math.abs(t[8])));
  const bars=tr.map(t=>bar(t[8],mxT,`${t[0]}: ${pct(t[8])}`)).join('');
- const prog=z.goal?`<div class="meter" aria-label="${z.k} из ${z.goal} сделок"><b style="width:${z.k/z.goal*100}%"></b></div><p class="small">разбор после ${z.goal} сделок, сейчас ${z.k}</p>`:`<p class="small">${z.prior}</p>`;
+ const prog=z.goal?`<div class="meter" aria-label="${z.k} из ${z.goal} сделок"><b style="width:${z.k/z.goal*100}%"></b></div><p class="small">Через ${z.goal} сделок решим, оставлять ли его. Сделано ${z.k}.</p>`:`<p class="small">${z.prior}</p>`;
  return `<article class="strat"><div class="about"><h3>${z.n}</h3><p class="mute" style="margin:0">${z.a}</p><span class="tag">${z.m}</span><span class="tag">${z.tf}</span><span class="tag">${z.v}</span><span class="tag">с ${z.since}</span></div>
- <div><div class="pair"><div><div class="l">Результат</div><div class="num tn${z.ret<0?' neg':''}">${pct(z.ret)}</div><div class="l">с ${z.since}</div></div><div><div class="l">Сумма</div><div class="num tn${z.R<0?' neg':''}">${rr(z.R)}</div><div class="l">в рисках сделки</div></div><div><div class="l">Доля</div><div class="num tn">${f(z.share,0)} %</div><div class="l">капитала</div></div></div>
- <div class="bars">${bars}</div><p class="small">${z.k} ${plural(z.k,'сделка','сделки','сделок')}, в плюс ${z.w} · худшая просадка ${z.dd?rr(z.dd):'0R'}</p></div>
+ <div><div class="pair"><div><div class="l">Результат</div><div class="num tn${z.ret<0?' neg':''}">${pct(z.ret)}</div><div class="l">с ${z.since}</div></div><div><div class="l">В ставках</div><div class="num tn${z.R<0?' neg':''}">${sn(z.R)}</div><div class="l">ставка — 3 % счёта</div></div><div><div class="l">Доля</div><div class="num tn">${f(z.share,0)} %</div><div class="l">общих денег</div></div></div>
+ <div class="bars">${bars}</div><p class="small">${z.k} ${plural(z.k,'сделка','сделки','сделок')}, в плюс ${z.w} · самое большое падение ${st(z.dd)}</p></div>
  <div>${prog}<dl>${z.terms.map(t=>`<dt>${t[0]}</dt><dd>${t[1]}</dd>`).join('')}</dl></div></article>`}).join('');
 const PO=X.pool;
 if(PO){const tr=PO.trades.slice().reverse(),mx=Math.max(...tr.map(t=>Math.abs(t[8])),1);
- document.getElementById('poolCard').innerHTML=`<article class="strat"><div class="about"><h3>Impulse ETH</h3><p class="mute" style="margin:0">Та же стратегия, что «Импульс» на Lighter: вход по резкому ходу цены, выход по цели или стопу на половине хода.</p><span class="tag">ETH</span><span class="tag">15 минут</span><span class="tag">Bullet</span><span class="tag">с 9 дек</span></div>
- <div><div class="pair"><div><div class="l">Результат</div><div class="num tn${PO.ret<0?' neg':''}">${pct(PO.ret)}</div><div class="l">с 9 дек</div></div><div><div class="l">Сумма</div><div class="num tn${PO.R<0?' neg':''}">${rr(PO.R)}</div><div class="l">в рисках сделки</div></div><div><div class="l">Сделок</div><div class="num tn">${PO.k}</div><div class="l">в плюс ${PO.w}</div></div></div>
- <div class="bars">${tr.map(t=>bar(t[8],mx,`${t[0]}: ${pct(t[8])}`)).join('')}</div><p class="small">${PO.k} ${plural(PO.k,'сделка','сделки','сделок')}, в плюс ${PO.w} · худшая просадка ${PO.dd?rr(PO.dd):'0R'}</p></div>
- <div><div class="meter" aria-label="${PO.k} из 60 сделок"><b style="width:${Math.min(100,PO.k/60*100)}%"></b></div><p class="small">разбор после 60 сделок, сейчас ${PO.k}</p><dl><dt>Риск</dt><dd>3 % пула на сделку</dd><dt>Управляющему</dt><dd>15 % прибыли</dd><dt>Вывод</dt><dd>без комиссии, через очередь биржи</dd></dl><div class="cta"><a class="btn" href="${PO.url}" target="_blank" rel="noopener">Открыть пул на Bullet ↗</a></div></div></article>`;
+ document.getElementById('poolCard').innerHTML=`<article class="strat"><div class="about"><h3>Импульс · для всех</h3><p class="mute" style="margin:0">Та же программа, что «Импульс» выше, только на другой бирже.</p><span class="tag">эфир</span><span class="tag">проверяет рынок раз в 15 минут</span><span class="tag">биржа Bullet</span><span class="tag">с 9 дек</span></div>
+ <div><div class="pair"><div><div class="l">Результат</div><div class="num tn${PO.ret<0?' neg':''}">${pct(PO.ret)}</div><div class="l">с 9 дек</div></div><div><div class="l">В ставках</div><div class="num tn${PO.R<0?' neg':''}">${sn(PO.R)}</div><div class="l">ставка — 3 % счёта</div></div><div><div class="l">Сделок</div><div class="num tn">${PO.k}</div><div class="l">в плюс ${PO.w}</div></div></div>
+ <div class="bars">${tr.map(t=>bar(t[8],mx,`${t[0]}: ${pct(t[8])}`)).join('')}</div><p class="small">${PO.k} ${plural(PO.k,'сделка','сделки','сделок')}, в плюс ${PO.w} · самое большое падение ${st(PO.dd)}</p></div>
+ <div><div class="meter" aria-label="${PO.k} из 60 сделок"><b style="width:${Math.min(100,PO.k/60*100)}%"></b></div><p class="small">Через 60 сделок решим, оставлять ли его. Сделано ${PO.k}.</p><dl><dt>Риск</dt><dd>до 3 % счёта в сделке</dd><dt>Управляющему</dt><dd>15 % прибыли</dd><dt>Вывод</dt><dd>без комиссии, через очередь биржи</dd></dl><div class="cta"><a class="btn" href="${PO.url}" target="_blank" rel="noopener">Открыть на бирже Bullet ↗</a></div></div></article>`;
 }else document.getElementById('pool').hidden=true;
 document.getElementById('capTotal').textContent=f(last,1);
-document.getElementById('capSub').textContent=`цена пая сейчас, до комиссии · 1 декабря было 100 · ${pct(last-100)}`;
+document.getElementById('capSub').textContent=`цена пая сейчас, до комиссии · 1 декабря была 100 · ${pct(last-100)}`;
 const parts=[[S[0].n,S[0].share,'var(--ink)','var(--bg)'],[S[1].n,S[1].share,'var(--mute)','var(--bg)']];
 document.getElementById('capBar').innerHTML=parts.map(p=>`<div style="width:${p[1]}%;background:${p[2]};color:${p[3]}">${f(p[1],0)} %</div>`).join('');
 document.getElementById('capLab').innerHTML=parts.map(p=>`<span style="width:${p[1]}%">${p[0]}</span>`).join('');
-document.getElementById('flows').innerHTML=X.flows.map(x=>`<li><span class="mute nw">${x[0]}</span><span>${x[1]}${x[3]?` Капитал вырос на ${f(x[3],1)} %.`:''}</span><span class="nw tn mute">по ${f(x[2],1)}</span></li>`).join('');
-document.getElementById('units').innerHTML=[['<b>Комиссия</b>','<b>15 % от прибыли сверх высшей точки.</b> Удерживается паями при выводе денег или 31 декабря. После просадки комиссии нет, пока пай участника не поднимется выше прежнего максимума: за отыгрыш своих же убытков не платят.'],['Взнос','по цене пая в момент перевода; доли остальных не пересчитываются'],['Вывод','паи сдаются по текущей цене']].map(t=>`<dt>${t[0]}</dt><dd>${t[1]}</dd>`).join('');
+document.getElementById('flows').innerHTML=X.flows.map(x=>`<li><span class="mute nw">${x[0]}</span><span>${x[1].replace(' на Lighter','')}${x[3]?` Денег стало больше на ${f(x[3],1)} %.`:''}</span><span class="nw tn mute">по ${f(x[2],1)}</span></li>`).join('');
+document.getElementById('units').innerHTML=[['<b>Комиссия</b>','<b>15 % с новой прибыли</b>, при выводе денег или 31 декабря. Пока не отыгран прошлый минус, комиссии нет.'],['Взнос','паи по сегодняшней цене, у остальных ничего не меняется'],['Вывод','паи выкупаются по сегодняшней цене']].map(t=>`<dt>${t[0]}</dt><dd>${t[1]}</dd>`).join('');
 const neg=v=>typeof v==='string'&&v.startsWith(M);
-const sub=x=>(x||'').split(' · ').filter(t=>!/профиль|^с \d/.test(t)).join(' · ');
+const sub=x=>(x||'').split(' · ').filter(t=>!/профиль|^с \d|^Dual Thrust|^риск /.test(t)).map(t=>t.replace('always-in SuperTrend','всегда в сделке').replace('с трением','с комиссиями').replace('счёт ','на счёте ').replace('дневки','раз в день').replace('QQQ, SPY','фонды акций США')).join(' · ');
+const nr=v=>typeof v==='string'?v.replace(/R\b/g,''):v;
 const nm=x=>(x||'').replace('WIDESTOP','Широкий стоп');
 if(PP&&PP.rows){
- document.querySelector('#ptab tbody').innerHTML=PP.rows.map(p=>`<tr><td><b>${nm(p.name)}</b>${p.state==='bad'?' <span class="neg nw">· стоп-линия пробита</span>':''}</td><td>${sub(p.sub)}</td><td>${p.of?`<div class="meter"><b style="width:${Math.min(100,p.n/p.of*100)}%"></b></div><span class="tn nw">${p.n} из ${p.of}</span>`:`<span class="tn nw">${p.n} ${plural(p.n,'сделка','сделки','сделок')}</span>`}</td><td class="r${neg(p.main)?' neg':''}">${p.main||'—'}</td><td class="r${neg(p.alt)?' neg':''}">${p.alt||'—'}</td><td class="r${neg(p.dd)?' neg':''}">${p.dd||'—'}</td><td class="r">${(p.kill||'—').replace(/^(сумма|с трением|тейкер Bitget|книга Bitget) /,'')}</td></tr>`).join('');
- document.getElementById('pmade').textContent=`Обкатка обновлена ${PP.made}, после каждой закрытой сделки. `;
+ document.querySelector('#ptab tbody').innerHTML=PP.rows.map(p=>`<tr><td><b>${nm(p.name)}</b>${p.state==='bad'?' <span class="neg nw">· ниже красной черты</span>':''}</td><td>${sub(p.sub)}</td><td>${p.of?`<div class="meter"><b style="width:${Math.min(100,p.n/p.of*100)}%"></b></div><span class="tn nw">${p.n} из ${p.of}</span>`:`<span class="tn nw">${p.n} ${plural(p.n,'сделка','сделки','сделок')}</span>`}</td><td class="r${neg(p.main)?' neg':''}">${nr(p.main)||'—'}</td><td class="r${neg(p.alt)?' neg':''}">${nr(p.alt)||'—'}</td><td class="r${neg(p.dd)?' neg':''}">${nr(p.dd)||'—'}</td><td class="r">${nr((p.kill||'—').replace(/^(сумма|с трением|тейкер Bitget|книга Bitget) /,''))}</td></tr>`).join('');
+ document.getElementById('pmade').textContent=`Обновлено ${PP.made}, после каждой закрытой сделки. `;
 }else document.getElementById('paper').hidden=true;
 }
 const get=f=>fetch(f+'?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
