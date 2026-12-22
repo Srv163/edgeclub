@@ -115,13 +115,17 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 @media(max-width:900px){.strat{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.strat .about{grid-column:1/-1}.cap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.links{display:none}nav .wrap{flex-wrap:nowrap;justify-content:space-between}.long{display:none}.flows li{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.flows li span:nth-child(2){grid-column:1/-1;grid-row:2}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(2){border-right:0}.grid2,footer .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}.wheel{height:300px}.first{display:flex;flex-direction:column}.first .kpis{order:3}.first .fig{order:2;min-height:300px}.first .legend{order:2}.strat{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.stack td:empty{display:none}}
+.steps{margin:0;padding-left:1.25em}.steps li{margin:0 0 10px;padding-left:4px}
+@media(max-width:960px){.links{display:none}nav .wrap{flex-wrap:nowrap;justify-content:flex-start}nav .join-top{margin-left:auto}}
+@media(max-width:420px){nav .wrap{gap:10px}nav .btn{padding:0 12px}nav a.btn[href="/zal/"]{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12 L12 1.5 A10.5 10.5 0 0 1 13.78 1.65 Z" fill="var(--red)"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Edge Club</a>
-  <div class="links"><a href="#live">Роботы</a><a href="#pool">Вложиться самому</a><a href="#capital">Деньги</a><a href="#paper">Без денег</a><a href="#method">Правила</a></div>
+  <div class="links"><a href="#live">Роботы</a><a href="#pool">Вложиться</a><a href="#capital">Деньги</a><a href="#paper">Без денег</a><a href="#method">Правила</a></div>
+  <a class="btn join-top" href="https://t.me/EdgeClubOneBot?start=site" target="_blank" rel="noopener">Заявка</a>
   <a class="btn ghost" href="/kabinet/">Вход</a>
   <a class="btn ghost" href="/zal/">Зал</a>
 </div></nav>
@@ -146,8 +150,11 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 </div></section>
 
 <section class="band" id="pool"><div class="wrap">
-  <h2>Вложиться самому</h2>
-  <p class="lede">Тот же «Импульс» работает ещё на одной бирже, Bullet. Там к нему может присоединиться любой: вкладываете сами, прямо на бирже, через нас деньги не идут. В общий результат выше этот счёт не входит.</p>
+  <h2>Вложиться</h2>
+  <p class="lede">Есть два пути. В двух роботов выше деньги вносятся через нас, по заявке. А в «Импульс» на бирже Bullet можно вложиться самому, напрямую.</p>
+  <article class="strat" id="join"><div class="about"><h3>Автобот и Импульс · по заявке</h3><p class="mute" style="margin:0">Деньги в этих роботов идут через нас, поэтому сначала знакомимся.</p><span class="tag">заявка в Телеграме</span><span class="tag">ответит управляющий</span></div>
+  <div><ol class="steps"><li>Оставляете заявку: как вас зовут, сколько хотите вложить, как с вами связаться.</li><li>Управляющий пишет вам и рассказывает условия.</li><li>Если договорились, получаете личную кассу. В ней видно ваши деньги и все сделки.</li></ol></div>
+  <div><dl><dt>Риск</dt><dd>до 3 % счёта в сделке</dd><dt>Управляющему</dt><dd>15 % новой прибыли</dd><dt>Вывод</dt><dd>паи выкупаются по цене дня</dd></dl><div class="cta"><a class="btn" href="https://t.me/EdgeClubOneBot?start=site" target="_blank" rel="noopener">Подать заявку</a></div></div></article>
   <div id="poolCard"></div>
 </div></section>
 
@@ -302,11 +309,11 @@ document.getElementById('strats').innerHTML=S.map(z=>{
  <div>${prog}<dl>${z.terms.map(t=>`<dt>${t[0]}</dt><dd>${t[1]}</dd>`).join('')}</dl></div></article>`}).join('');
 const PO=X.pool;
 if(PO){const tr=PO.trades.slice().reverse(),mx=Math.max(...tr.map(t=>Math.abs(t[8])),1);
- document.getElementById('poolCard').innerHTML=`<article class="strat"><div class="about"><h3>Импульс · для всех</h3><p class="mute" style="margin:0">Та же программа, что «Импульс» выше, только на другой бирже.</p><span class="tag">эфир</span><span class="tag">проверяет рынок раз в 15 минут</span><span class="tag">биржа Bullet</span><span class="tag">с 9 дек</span></div>
+ document.getElementById('poolCard').innerHTML=`<article class="strat"><div class="about"><h3>Импульс · для всех</h3><p class="mute" style="margin:0">Та же программа, что «Импульс» выше, только на другой бирже. Вкладываете сами, прямо на бирже, через нас деньги не идут. В общий результат выше этот счёт не входит.</p><span class="tag">эфир</span><span class="tag">проверяет рынок раз в 15 минут</span><span class="tag">биржа Bullet</span><span class="tag">с 9 дек</span></div>
  <div><div class="pair"><div><div class="l">Результат</div><div class="num tn${PO.ret<0?' neg':''}">${pct(PO.ret)}</div><div class="l">с 9 дек</div></div><div><div class="l">В ставках</div><div class="num tn${PO.R<0?' neg':''}">${sn(PO.R)}</div><div class="l">ставка — 3 % счёта</div></div><div><div class="l">Сделок</div><div class="num tn">${PO.k}</div><div class="l">в плюс ${PO.w}</div></div></div>
  <div class="bars">${tr.map(t=>bar(t[8],mx,`${t[0]}: ${pct(t[8])}`)).join('')}</div><p class="small">${PO.k} ${plural(PO.k,'сделка','сделки','сделок')}, в плюс ${PO.w} · самое большое падение ${st(PO.dd)}</p></div>
  <div><div class="meter" aria-label="${PO.k} из 60 сделок"><b style="width:${Math.min(100,PO.k/60*100)}%"></b></div><p class="small">Через 60 сделок решим, оставлять ли его. Сделано ${PO.k}.</p><dl><dt>Риск</dt><dd>до 3 % счёта в сделке</dd><dt>Управляющему</dt><dd>15 % прибыли</dd><dt>Вывод</dt><dd>без комиссии, через очередь биржи</dd></dl><div class="cta"><a class="btn" href="${PO.url}" target="_blank" rel="noopener">Открыть на бирже Bullet ↗</a></div></div></article>`;
-}else document.getElementById('pool').hidden=true;
+}else document.getElementById('poolCard').hidden=true;
 document.getElementById('capTotal').textContent=f(last,1);
 document.getElementById('capSub').textContent=`цена пая сейчас, до комиссии · 1 декабря была 100 · ${pct(last-100)}`;
 const parts=[[S[0].n,S[0].share,'var(--ink)','var(--bg)'],[S[1].n,S[1].share,'var(--mute)','var(--bg)']];

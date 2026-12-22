@@ -127,15 +127,23 @@ td.neg{color:var(--red-t)}
 footer{padding:36px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 48px}
 @media(max-width:960px){.tables,.pool{grid-template-columns:minmax(0,1fr)}.card{--r:0deg!important;max-width:560px}.kassa{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.to-strict.alt{display:none}}
+@media(max-width:480px){.to-strict.alt{display:none}nav .brand{white-space:nowrap}nav .to-strict{padding:0 12px}nav .wrap{gap:12px}}
 @media(max-width:760px){.links{display:none}.to-strict{margin-left:auto}.hero .wrap{grid-template-columns:minmax(0,1fr)}.wheel{height:330px;order:-1}.rules,footer .wrap{grid-template-columns:minmax(0,1fr)}
  .stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--gold);text-align:left}.stack td:first-child{display:block;text-align:left}.stack td:first-child::before{content:none}.ledger li{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.ledger li span:nth-child(2){grid-column:1/-1;grid-row:2}}
+nav .brand,.links a{white-space:nowrap}
+@media(max-width:1100px){nav .to-strict.alt{display:none}}
+.to-strict.gold{background:linear-gradient(180deg,#f3dc95,#c9a24a);border-color:#e3c26e;color:#1a1208;font-weight:600}
+.to-strict.gold:hover{background:linear-gradient(180deg,#f7e4a8,#d4ae55)}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start;color:var(--chalk)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--gold-2);color:var(--gold);font-size:15px;font-weight:600}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1bf"/><stop offset=".5" stop-color="#e3c26e"/><stop offset="1" stop-color="#7a5a1e"/></linearGradient></defs><circle cx="12" cy="12" r="10.5" fill="none" stroke="url(#bg)" stroke-width="2"/><path d="M12 12 L12 1.5 A10.5 10.5 0 0 1 13.78 1.65 Z" fill="#c41f2d"/><circle cx="12" cy="12" r="3" fill="url(#bg)"/></svg><span class="brass">Edge Club</span><small>зал</small></a>
-  <div class="links"><a href="#tables">Роботы</a><a href="#pool">Вложиться самому</a><a href="#kassa">Касса</a><a href="#warmup">Разминка</a><a href="#rules">Правила дома</a></div>
+  <div class="links"><a href="#tables">Роботы</a><a href="#join">Вложиться</a><a href="#kassa">Касса</a><a href="#warmup">Разминка</a><a href="#rules">Правила дома</a></div>
+  <a class="to-strict gold" href="https://t.me/EdgeClubOneBot?start=zal" target="_blank" rel="noopener">Заявка</a>
   <a class="to-strict" href="../kabinet/">Вход</a>
   <a class="to-strict alt" href="../">Строгая версия</a>
 </div></nav>
@@ -161,6 +169,15 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
   <div class="tables" id="cards"></div>
 </div></section>
 <div class="rail" aria-hidden="true"></div>
+
+<section class="band dark" id="join"><div class="wrap pool">
+  <div>
+    <h2 class="brass">Место за общим столом</h2>
+    <p class="sub">За два стола выше садятся по заявке. Деньги туда идут через нас, поэтому сначала знакомимся.</p>
+    <a class="to-strict big gold" href="https://t.me/EdgeClubOneBot?start=zal" target="_blank" rel="noopener">Подать заявку</a>
+  </div>
+  <ol class="steps"><li>Оставляете заявку в Телеграме: как вас зовут, сколько хотите вложить, как с вами связаться.</li><li>Управляющий пишет вам и рассказывает условия.</li><li>Если договорились, получаете личную кассу. В ней видно ваши деньги и все ставки.</li></ol>
+</div></section>
 
 <section class="felt band" id="pool"><div class="wrap pool">
   <div>
@@ -251,7 +268,7 @@ function boot(X,PP){
    <p class="small">${z.k} ${plural(z.k,'сделка','сделки','сделок')}, в плюс ${z.w} · самое большое падение ${st(z.dd)}</p>
    ${prog}<dl class="terms">${z.terms.map(t=>`<dt>${t[0]}</dt><dd>${t[1]}</dd>`).join('')}</dl></article>`};
 document.getElementById('cards').innerHTML=S.map(card).join('');
-if(X.pool){const PO={...META.pool,...X.pool,tr:X.pool.trades};document.getElementById('poolCard').innerHTML=card(PO);document.getElementById('poolLink').href=X.pool.url}else document.getElementById('pool').hidden=true;
+if(X.pool){const PO={...META.pool,...X.pool,tr:X.pool.trades};document.getElementById('poolCard').innerHTML=card(PO);document.getElementById('poolLink').href=X.pool.url}else document.getElementById('poolCard').hidden=true;
  /* касса */
  document.getElementById('unit').textContent=f(last,1);
  document.getElementById('unitSub').textContent=`до комиссии · 1 декабря — 100 · ${pct(last-100)}`;
